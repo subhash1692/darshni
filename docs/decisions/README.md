@@ -12,5 +12,6 @@
 | [0008](0008-wishlist-recently-viewed.md)      | Browser-stored wishlist and recently viewed     | Accepted |
 | [0009](0009-shopify-provider.md)              | Shopify Storefront provider                     | Accepted |
 | [0010](0010-cart-and-checkout.md)             | Cart and checkout                               | Accepted |
+| [0011](0011-customer-accounts.md)             | Customer accounts                               | Accepted |
 
 Format: Context → Decision → Consequences. New ADRs are numbered sequentially and never rewritten; superseded ones are marked as such.

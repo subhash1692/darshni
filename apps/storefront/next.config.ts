@@ -22,6 +22,20 @@ const csp = [
   "object-src 'none'",
 ].join("; ");
 
+/**
+ * When the public URL isn't the server's own host (Codespaces port forwarding, tunnels),
+ * Next.js must be told that exact host so Server Actions keep their CSRF origin check.
+ * Only the single configured host is added — never a wildcard.
+ */
+const publicHost = (() => {
+  try {
+    const host = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "").host;
+    return host && !host.startsWith("localhost") ? host : null;
+  } catch {
+    return null;
+  }
+})();
+
 const securityHeaders = [
   { key: "Content-Security-Policy", value: csp },
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
@@ -34,6 +48,12 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  ...(publicHost
+    ? {
+        allowedDevOrigins: [publicHost],
+        experimental: { serverActions: { allowedOrigins: [publicHost] } },
+      }
+    : {}),
   transpilePackages: ["@darshni/commerce", "@darshni/design-tokens"],
   images: {
     remotePatterns: [{ protocol: "https", hostname: "cdn.shopify.com" }],

@@ -21,11 +21,11 @@ Delivered in four reviewable steps. Each step passes all checks before the next 
 12. ✅ Fresh `checkoutUrl` on checkout; redirect to Shopify hosted checkout
 13. ✅ Buyer IP forwarded on cart requests
 
-## 3c. Customer accounts
+## 3c. Customer accounts — done (live sign-in and schema check passed on the DARSHNI store, 2026-12-01)
 
-14. Customer Account API OAuth (PKCE) sign-in and sign-out
-15. Profile, addresses, order history, order details, tracking links
-16. No customer data cached publicly; account pages noindex
+14. ✅ Customer Account API OAuth (PKCE) sign-in and sign-out
+15. ✅ Profile, addresses, order history, order details, tracking links
+16. ✅ No customer data cached publicly; account pages noindex
 
 ## 3d. Freshness and resilience
 

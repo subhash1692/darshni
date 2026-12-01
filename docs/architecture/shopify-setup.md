@@ -9,6 +9,17 @@ What the DARSHNI store needs so the headless storefront works fully. Store: `vun
 - [x] Storefront API private token stored locally in `apps/storefront/.env.local` (git-ignored)
 - [x] Connection verified on API version 2026-10 (shop name, INR, India)
 
+## Customer accounts (Phase 3c)
+
+- [ ] Settings → Customer accounts: customer accounts enabled (new customer accounts).
+- [ ] Headless → DARSHNI Storefront → Customer Account API → Manage:
+  - Client type: **Confidential**
+  - Callback URL: `<site>/account/authorize` (HTTPS only; one per environment)
+  - JavaScript origin: `<site>`
+  - Logout URL: `<site>/`
+  - Copy the client ID and secret into the environment (never into git).
+- Development uses the Codespace's HTTPS forwarded URL as `<site>`; Vercel DEV and production get their own entries.
+
 ## Catalogue
 
 - [ ] **Products** with variants for size (option name `Size`) and colour (option name `Colour`), real photos and alt text.

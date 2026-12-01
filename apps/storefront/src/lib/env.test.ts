@@ -9,6 +9,7 @@ describe("parseEnv", () => {
       allowIndexing: false,
       whatsappNumber: null,
       shopify: null,
+      accounts: null,
     });
   });
 
@@ -20,6 +21,19 @@ describe("parseEnv", () => {
     expect(() => parseEnv({ SHOPIFY_STORE_DOMAIN: "evil.example.com" })).toThrow(
       /SHOPIFY_STORE_DOMAIN/,
     );
+  });
+
+  it("requires every customer-account setting once one is given", () => {
+    expect(() => parseEnv({ SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID: "client-id-123" })).toThrow(
+      /SESSION_SECRET/,
+    );
+    expect(() =>
+      parseEnv({
+        SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID: "client-id-123",
+        SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_SECRET: "secret-123456",
+        SESSION_SECRET: "too-short",
+      }),
+    ).toThrow(/at least 32/);
   });
 
   it("accepts mock.shop without a token and defaults the API version", () => {

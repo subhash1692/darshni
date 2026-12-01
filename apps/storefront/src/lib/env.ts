@@ -30,8 +30,29 @@ const schema = z
       .regex(/^\d{4}-(01|04|07|10)$/, "must be a quarterly version like 2026-10")
       .default("2026-10"),
     SHOPIFY_STOREFRONT_PRIVATE_TOKEN: z.string().min(20).optional(),
+    SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID: z.string().min(10).optional(),
+    SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_SECRET: z.string().min(10).optional(),
+    /** Encrypts session cookies. At least 32 characters; different per environment. */
+    SESSION_SECRET: z.string().min(32, "must be at least 32 characters").optional(),
   })
   .superRefine((env, ctx) => {
+    const accountKeys = [
+      "SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID",
+      "SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_SECRET",
+      "SESSION_SECRET",
+    ] as const;
+    const someAccount =
+      env.SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID || env.SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_SECRET;
+    if (someAccount) {
+      for (const key of accountKeys) {
+        if (!env[key])
+          ctx.addIssue({
+            code: "custom",
+            path: [key],
+            message: "is required for customer accounts",
+          });
+      }
+    }
     if (env.COMMERCE_PROVIDER === "shopify") {
       if (!env.SHOPIFY_STORE_DOMAIN) {
         ctx.addIssue({
@@ -66,6 +87,8 @@ export interface AppEnv {
   allowIndexing: boolean;
   whatsappNumber: string | null;
   shopify: { storeDomain: string; apiVersion: string; privateToken: string | undefined } | null;
+  /** Customer accounts (ADR-0011); null when not configured. */
+  accounts: { clientId: string; clientSecret: string; sessionSecret: string } | null;
 }
 
 export function parseEnv(raw: Record<string, string | undefined>): AppEnv {
@@ -88,6 +111,16 @@ export function parseEnv(raw: Record<string, string | undefined>): AppEnv {
           privateToken: env.SHOPIFY_STOREFRONT_PRIVATE_TOKEN,
         }
       : null,
+    accounts:
+      env.SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID &&
+      env.SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_SECRET &&
+      env.SESSION_SECRET
+        ? {
+            clientId: env.SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID,
+            clientSecret: env.SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_SECRET,
+            sessionSecret: env.SESSION_SECRET,
+          }
+        : null,
   };
 }
 
@@ -100,4 +133,8 @@ export const env: AppEnv = parseEnv({
   SHOPIFY_STORE_DOMAIN: process.env.SHOPIFY_STORE_DOMAIN || undefined,
   SHOPIFY_STOREFRONT_API_VERSION: process.env.SHOPIFY_STOREFRONT_API_VERSION || undefined,
   SHOPIFY_STOREFRONT_PRIVATE_TOKEN: process.env.SHOPIFY_STOREFRONT_PRIVATE_TOKEN || undefined,
+  SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID: process.env.SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID || undefined,
+  SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_SECRET:
+    process.env.SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_SECRET || undefined,
+  SESSION_SECRET: process.env.SESSION_SECRET || undefined,
 });
