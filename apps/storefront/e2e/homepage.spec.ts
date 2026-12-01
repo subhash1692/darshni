@@ -20,6 +20,11 @@ test.describe("homepage", () => {
     expect(await robots.text()).toMatch(/Disallow: \//);
   });
 
+  test("is cached with a 5-minute refresh (ISR), not built once forever", async ({ request }) => {
+    const res = await request.get("/");
+    expect(res.headers()["cache-control"]).toMatch(/s-maxage=300/);
+  });
+
   test("sends security headers", async ({ request }) => {
     const res = await request.get("/");
     expect(res.headers()["content-security-policy"]).toContain("frame-ancestors 'none'");
