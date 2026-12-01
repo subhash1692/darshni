@@ -13,5 +13,6 @@
 | [0009](0009-shopify-provider.md)              | Shopify Storefront provider                     | Accepted |
 | [0010](0010-cart-and-checkout.md)             | Cart and checkout                               | Accepted |
 | [0011](0011-customer-accounts.md)             | Customer accounts                               | Accepted |
+| [0012](0012-webhooks-and-resilience.md)       | Webhook revalidation and graceful degradation   | Accepted |
 
 Format: Context → Decision → Consequences. New ADRs are numbered sequentially and never rewritten; superseded ones are marked as such.

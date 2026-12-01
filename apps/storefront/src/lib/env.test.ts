@@ -10,6 +10,7 @@ describe("parseEnv", () => {
       whatsappNumber: null,
       shopify: null,
       accounts: null,
+      shopifyWebhookSecret: null,
     });
   });
 

@@ -15,7 +15,14 @@ export interface AuthConfig {
 /** Null when customer accounts aren't configured (e.g. fixture mode). */
 export function authConfig(): AuthConfig | null {
   const a = env.accounts;
-  if (!a || !env.shopify || env.shopify.storeDomain === "mock.shop") return null;
+  // Real customer accounts only alongside the real Shopify catalogue (never with sample data).
+  if (
+    !a ||
+    env.commerceProvider !== "shopify" ||
+    !env.shopify ||
+    env.shopify.storeDomain === "mock.shop"
+  )
+    return null;
   return {
     storeDomain: env.shopify.storeDomain,
     clientId: a.clientId,

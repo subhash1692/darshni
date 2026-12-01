@@ -2,7 +2,7 @@
 
 import { cartIsPurchasable, type CartNotice, type CartResult } from "@darshni/commerce";
 import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
+import { redirect, unstable_rethrow } from "next/navigation";
 import { z } from "zod";
 import {
   buyerContext,
@@ -33,6 +33,29 @@ const code = z
 
 const error = (message: string, code = "INVALID"): CartNotice => ({ kind: "error", code, message });
 
+/**
+ * If Shopify fails mid-action, tell the shopper and keep the bag they see unchanged,
+ * rather than crashing the page. Next.js redirects are re-thrown untouched.
+ */
+async function guarded(label: string, work: () => Promise<CartState>): Promise<CartState> {
+  try {
+    return await work();
+  } catch (e) {
+    unstable_rethrow(e);
+    console.error(`[degraded] cart ${label}: ${(e as Error).message}`);
+    return {
+      cart: null,
+      keepCart: true,
+      notices: [
+        error(
+          "We couldn't update your bag right now. Please try again in a moment.",
+          "SERVICE_UNAVAILABLE",
+        ),
+      ],
+    };
+  }
+}
+
 async function toState(result: CartResult, extra: Partial<CartState> = {}): Promise<CartState> {
   if (result.cart) await setCartId(result.cart.id);
   return { cart: toClientCart(result.cart), notices: result.notices, ...extra };
@@ -60,7 +83,11 @@ export async function getCartState(): Promise<CartState> {
  * server from the product handle and selected options, then adds it. `intent=checkout`
  * ("Buy now") goes straight to checkout.
  */
-export async function addToCart(_prev: CartState | null, form: FormData): Promise<CartState> {
+export async function addToCart(prev: CartState | null, form: FormData): Promise<CartState> {
+  return guarded("add", () => addToCartUnguarded(prev, form));
+}
+
+async function addToCartUnguarded(_prev: CartState | null, form: FormData): Promise<CartState> {
   const parsed = z
     .object({
       handle,
@@ -104,6 +131,10 @@ export async function addToCart(_prev: CartState | null, form: FormData): Promis
 }
 
 export async function updateLine(lineId: string, qty: number): Promise<CartState> {
+  return guarded("update", () => updateLineUnguarded(lineId, qty));
+}
+
+async function updateLineUnguarded(lineId: string, qty: number): Promise<CartState> {
   const input = z.object({ lineId: id, qty: quantity }).safeParse({ lineId, qty });
   if (!input.success) return getCartState();
   const ctx = await buyerContext();
@@ -125,6 +156,10 @@ export async function removeLine(lineId: string): Promise<CartState> {
 }
 
 export async function applyDiscount(raw: string): Promise<CartState> {
+  return guarded("discount", () => applyDiscountUnguarded(raw));
+}
+
+async function applyDiscountUnguarded(raw: string): Promise<CartState> {
   const parsed = code.safeParse(raw);
   if (!parsed.success) {
     const current = await getCartState();
@@ -142,6 +177,10 @@ export async function applyDiscount(raw: string): Promise<CartState> {
 }
 
 export async function removeDiscount(raw: string): Promise<CartState> {
+  return guarded("discount", () => removeDiscountUnguarded(raw));
+}
+
+async function removeDiscountUnguarded(raw: string): Promise<CartState> {
   const ctx = await buyerContext();
   const state = await withCart(async (cartId) => {
     const current = await commerce.cart.get(cartId, ctx);
@@ -168,7 +207,19 @@ export async function cartFormAction(form: FormData): Promise<void> {
 async function goToCheckout(): Promise<never> {
   const cartId = await getCartId();
   // Always re-read the cart so the checkout URL is fresh and stock is re-checked.
-  const cart = cartId ? await commerce.cart.get(cartId, await buyerContext()) : null;
+  let cart;
+  try {
+    cart = cartId ? await commerce.cart.get(cartId, await buyerContext()) : null;
+  } catch (e) {
+    console.error(`[degraded] checkout: ${(e as Error).message}`);
+    await setFlashNotices([
+      error(
+        "Checkout is temporarily unavailable. Please try again in a moment.",
+        "SERVICE_UNAVAILABLE",
+      ),
+    ]);
+    redirect("/cart");
+  }
   if (!cart) {
     if (cartId) await clearCartId();
     redirect("/cart");

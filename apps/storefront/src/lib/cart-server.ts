@@ -10,6 +10,8 @@ export interface CartState {
   notices: CartNotice[];
   /** Set after a successful add, so the UI can open the bag. */
   added?: boolean;
+  /** True when Shopify couldn't be reached: keep showing the current bag. */
+  keepCart?: boolean;
 }
 
 const CART_COOKIE = "darshni_cart";

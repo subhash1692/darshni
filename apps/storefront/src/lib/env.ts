@@ -34,6 +34,8 @@ const schema = z
     SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_SECRET: z.string().min(10).optional(),
     /** Encrypts session cookies. At least 32 characters; different per environment. */
     SESSION_SECRET: z.string().min(32, "must be at least 32 characters").optional(),
+    /** Signs Shopify webhooks (shown in Settings → Notifications → Webhooks). */
+    SHOPIFY_WEBHOOK_SECRET: z.string().min(16).optional(),
   })
   .superRefine((env, ctx) => {
     const accountKeys = [
@@ -89,6 +91,7 @@ export interface AppEnv {
   shopify: { storeDomain: string; apiVersion: string; privateToken: string | undefined } | null;
   /** Customer accounts (ADR-0011); null when not configured. */
   accounts: { clientId: string; clientSecret: string; sessionSecret: string } | null;
+  shopifyWebhookSecret: string | null;
 }
 
 export function parseEnv(raw: Record<string, string | undefined>): AppEnv {
@@ -121,6 +124,7 @@ export function parseEnv(raw: Record<string, string | undefined>): AppEnv {
             sessionSecret: env.SESSION_SECRET,
           }
         : null,
+    shopifyWebhookSecret: env.SHOPIFY_WEBHOOK_SECRET ?? null,
   };
 }
 
@@ -137,4 +141,5 @@ export const env: AppEnv = parseEnv({
   SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_SECRET:
     process.env.SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_SECRET || undefined,
   SESSION_SECRET: process.env.SESSION_SECRET || undefined,
+  SHOPIFY_WEBHOOK_SECRET: process.env.SHOPIFY_WEBHOOK_SECRET || undefined,
 });

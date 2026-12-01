@@ -37,6 +37,12 @@ What the DARSHNI store needs so the headless storefront works fully. Store: `vun
 
 - [ ] Content → Menus: edit **Main menu** (`main-menu`) and **Footer menu** (`footer`). Nested items (up to three levels) appear in the desktop mega menu. Links to products, collections and pages map to the storefront's own URLs.
 
+## Webhooks (after deployment — needs a public URL)
+
+- [ ] Settings → Notifications → Webhooks → Create webhook, format JSON, URL `<site>/api/webhooks/shopify`, for each topic:
+      Product creation, Product update, Product deletion, Inventory level update, Collection creation, Collection update, Collection deletion.
+- [ ] Copy the signing key shown on that page into `SHOPIFY_WEBHOOK_SECRET` for that environment.
+
 ## Before launch
 
 - [ ] Password-protect or redirect the Online Store theme so only the headless storefront is indexed.

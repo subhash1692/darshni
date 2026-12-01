@@ -29,9 +29,9 @@ Delivered in four reviewable steps. Each step passes all checks before the next 
 
 ## 3d. Freshness and resilience
 
-17. Shopify webhooks (signature verified, idempotent) trigger cache revalidation
-18. Homepage content from a Shopify metaobject
-19. Graceful degradation when Shopify is unavailable
+17. ✅ Shopify webhooks (signature verified, idempotent) trigger cache revalidation
+18. ⏸ Homepage content from a Shopify metaobject — deferred (decision 2026-12-01): homepage content stays in code until real photography and copy exist; revisit then.
+19. ✅ Graceful degradation when Shopify is unavailable
 
 ## Acceptance (Phase 3)
 

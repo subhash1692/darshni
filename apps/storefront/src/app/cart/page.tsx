@@ -16,8 +16,19 @@ const button = "text-xs underline underline-offset-4";
 /** Server-rendered bag: every control is a form, so it works without JavaScript (ADR-0010). */
 export default async function CartPage() {
   const cartId = await getCartId();
-  const cart = toClientCart(cartId ? await commerce.cart.get(cartId, await buyerContext()) : null);
   const notices = await getFlashNotices();
+  let cart = null;
+  try {
+    cart = toClientCart(cartId ? await commerce.cart.get(cartId, await buyerContext()) : null);
+  } catch (error) {
+    console.error(`[degraded] cart page: ${(error as Error).message}`);
+    notices.push({
+      kind: "error",
+      code: "SERVICE_UNAVAILABLE",
+      message:
+        "We couldn't load your bag right now. Your items are safe — please try again in a moment.",
+    });
+  }
   const lines = cart?.lines ?? [];
 
   return (

@@ -9,6 +9,7 @@ import { SampleNotice } from "@/components/layout/sample-notice";
 import { JsonLd } from "@/components/json-ld";
 import { commerce } from "@/lib/commerce";
 import { env } from "@/lib/env";
+import { optional } from "@/lib/resilience";
 import { robots } from "@/lib/seo";
 import { site } from "@/lib/site";
 import "./globals.css";
@@ -45,10 +46,11 @@ const organizationJsonLd = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // Navigation must never take the whole site down: fall back if Shopify is unavailable.
   const [home, mainMenu, footerMenu] = await Promise.all([
     commerce.getHomepage(),
-    commerce.getMenu("main"),
-    commerce.getMenu("footer"),
+    optional(commerce.getMenu("main"), null, "main menu"),
+    optional(commerce.getMenu("footer"), null, "footer menu"),
   ]);
 
   return (

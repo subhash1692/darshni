@@ -47,7 +47,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const apply = useCallback((state: CartState) => {
-    setCart(state.cart);
+    if (!state.keepCart) setCart(state.cart);
     setNotices(state.notices);
   }, []);
 
