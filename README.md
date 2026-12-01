@@ -4,7 +4,7 @@ _Beautifully Indian._ — premium, mobile-first storefront for Indian women's fa
 
 Headless Shopify: a custom Next.js storefront on top of Shopify as the commerce engine.
 
-> **Status:** Phase 1 (Foundation). Runs entirely on clearly labelled **sample data** — no Shopify credentials needed.
+> **Status:** Phase 2 (Storefront) — homepage, collections with filters, search, product pages and wishlist. Runs entirely on clearly labelled **sample data** — no Shopify credentials needed.
 
 ## Quick start
 
@@ -50,5 +50,5 @@ See [ADR-0004](docs/decisions/0004-environments-and-promotion.md).
 - [Architecture overview](docs/architecture/overview.md)
 - [Decisions (ADRs)](docs/decisions/README.md)
 - [Environment variables](docs/architecture/environment-variables.md)
-- [Phase 1 tasks](docs/requirements/phase-1-tasks.md) · [Project brief](docs/requirements/project-brief.md)
+- [Phase 1 tasks](docs/requirements/phase-1-tasks.md) · [Phase 2 tasks](docs/requirements/phase-2-tasks.md) · [Project brief](docs/requirements/project-brief.md)
 - [Testing strategy](docs/testing/strategy.md)

@@ -1,7 +1,24 @@
 import type { MetadataRoute } from "next";
+import { commerce } from "@/lib/commerce";
 import { env } from "@/lib/env";
 
-/** Collection and product URLs are added in Phase 2 when those pages exist. */
-export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: `${env.siteUrl}/`, changeFrequency: "daily", priority: 1 }];
+/** Phase 3: the Shopify provider will need to page through large catalogues here. */
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [collections, products] = await Promise.all([
+    commerce.getCollections(),
+    commerce.getCollectionProducts("all"),
+  ]);
+  return [
+    { url: `${env.siteUrl}/`, changeFrequency: "daily", priority: 1 },
+    ...collections.map((c) => ({
+      url: `${env.siteUrl}/collections/${c.handle}`,
+      changeFrequency: "daily" as const,
+      priority: 0.8,
+    })),
+    ...products.map((p) => ({
+      url: `${env.siteUrl}/products/${p.handle}`,
+      changeFrequency: "weekly" as const,
+      priority: 0.6,
+    })),
+  ];
 }

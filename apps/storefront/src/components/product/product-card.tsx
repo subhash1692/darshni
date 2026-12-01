@@ -1,27 +1,32 @@
 import { isOnSale, type Product } from "@darshni/commerce";
-import Image from "next/image";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Price } from "./price";
+import { ProductImage } from "./product-image";
+import { WishlistButton } from "./wishlist-button";
 
-export function ProductCard({ product, sizes }: { product: Product; sizes: string }) {
-  const image = product.images[0];
+export function ProductCard({
+  product,
+  sizes,
+  headingLevel = "h3",
+}: {
+  product: Product;
+  sizes: string;
+  headingLevel?: "h2" | "h3";
+}) {
   const onSale = isOnSale(product.priceRange.min, product.compareAtPrice);
   const isNew = product.tags.includes("new-arrival");
+  const Heading = headingLevel;
 
   return (
-    <article className="group">
+    <article className="group relative">
       <Link href={`/products/${product.handle}`} className="block">
         <div className="relative aspect-[4/5] overflow-hidden bg-surface-alt">
-          {image ? (
-            <Image
-              src={image.url}
-              alt={image.altText}
-              fill
-              sizes={sizes}
-              className="duration-slow object-cover transition-transform ease-brand group-hover:scale-[1.03] motion-reduce:transition-none"
-            />
-          ) : null}
+          <ProductImage
+            image={product.images[0]}
+            sizes={sizes}
+            className="transition-transform duration-(--duration-slow) ease-brand group-hover:scale-[1.03] motion-reduce:transition-none"
+          />
           <div className="absolute top-2 left-2 flex flex-col items-start gap-1">
             {product.isSample ? <Badge tone="sample">Sample</Badge> : null}
             {!product.availableForSale ? <Badge tone="muted">Sold out</Badge> : null}
@@ -29,8 +34,13 @@ export function ProductCard({ product, sizes }: { product: Product; sizes: strin
             {product.availableForSale && isNew ? <Badge tone="new">New</Badge> : null}
           </div>
         </div>
-        <h3 className="mt-3 text-sm leading-snug text-ink">{product.title}</h3>
+        <Heading className="mt-3 text-sm leading-snug text-ink">{product.title}</Heading>
       </Link>
+      <WishlistButton
+        handle={product.handle}
+        title={product.title}
+        className="absolute top-1 right-1"
+      />
       <div className="mt-1">
         <Price price={product.priceRange.min} compareAt={product.compareAtPrice} />
       </div>

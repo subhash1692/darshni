@@ -20,6 +20,6 @@
 
 ## Scenario backlog (from brief, picked up as features land)
 
-Phase 2: broken images, mobile navigation, keyboard navigation, responsive layouts, slow network.
+Phase 2 (done): broken images (fallback component), mobile navigation, keyboard navigation, responsive layouts, filters without JavaScript. Still open: slow-network and Lighthouse budgets, once Vercel previews exist.
 Phase 3: availability changes, invalid variants, price change after add-to-cart, expired cart, invalid discount, API failures, unauthorized access, last-item contention.
 Phase 4: payment failure, checkout abandonment, duplicate and out-of-order webhooks.

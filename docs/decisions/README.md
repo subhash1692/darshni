@@ -8,5 +8,7 @@
 | [0004](0004-environments-and-promotion.md)    | Environments: Local → DEV → main                | Accepted |
 | [0005](0005-no-database-initially.md)         | No application database initially               | Accepted |
 | [0006](0006-design-tokens.md)                 | Design tokens as a package consumed by Tailwind | Accepted |
+| [0007](0007-catalogue-filtering.md)           | Catalogue filtering, sorting and pagination     | Accepted |
+| [0008](0008-wishlist-recently-viewed.md)      | Browser-stored wishlist and recently viewed     | Accepted |
 
 Format: Context → Decision → Consequences. New ADRs are numbered sequentially and never rewritten; superseded ones are marked as such.

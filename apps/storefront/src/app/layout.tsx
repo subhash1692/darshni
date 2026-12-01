@@ -4,8 +4,10 @@ import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { SampleNotice } from "@/components/layout/sample-notice";
+import { JsonLd } from "@/components/json-ld";
 import { commerce } from "@/lib/commerce";
 import { env } from "@/lib/env";
+import { robots } from "@/lib/seo";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -23,9 +25,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(env.siteUrl),
   title: { default: `${site.name} — ${site.tagline}`, template: `%s | ${site.name}` },
   description: site.description,
-  alternates: { canonical: "/" },
   openGraph: { type: "website", siteName: site.name, locale: site.locale },
-  robots: env.allowIndexing ? { index: true, follow: true } : { index: false, follow: false },
+  robots: robots(true),
 };
 
 export const viewport: Viewport = { themeColor: "#501C32" };
@@ -61,13 +62,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           {children}
         </main>
         <Footer menu={footerMenu?.items ?? []} />
-        <script
-          type="application/ld+json"
-          // JSON-LD is data, not script; "<" is escaped so content cannot break out of the tag.
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c"),
-          }}
-        />
+        <JsonLd data={organizationJsonLd} />
       </body>
     </html>
   );

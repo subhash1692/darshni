@@ -1,4 +1,5 @@
-import { getCommerceProvider, type Product } from "@darshni/commerce";
+import type { Product } from "@darshni/commerce";
+import { getCommerceProvider } from "@darshni/commerce/server";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { ProductCard } from "./product-card";
