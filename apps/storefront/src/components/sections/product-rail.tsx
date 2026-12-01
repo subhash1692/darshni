@@ -2,11 +2,16 @@ import type { HomepageSection } from "@darshni/commerce";
 import { ProductCard } from "@/components/product/product-card";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { commerce } from "@/lib/commerce";
+import { optional } from "@/lib/resilience";
 
 type Props = Extract<HomepageSection, { type: "productRail" }>;
 
 export async function ProductRail({ id, heading, collectionHandle, viewAll }: Props) {
-  const products = await commerce.getCollectionProducts(collectionHandle, { limit: 4 });
+  const products = await optional(
+    commerce.getCollectionProducts(collectionHandle, { limit: 4 }),
+    [],
+    `homepage rail ${collectionHandle}`,
+  );
   if (products.length === 0) return null;
 
   return (

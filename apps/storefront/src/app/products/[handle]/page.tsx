@@ -11,10 +11,16 @@ import { RecentlyViewed } from "@/components/product/recently-viewed";
 import { Badge } from "@/components/ui/badge";
 import { commerce } from "@/lib/commerce";
 import { env } from "@/lib/env";
+import { optional } from "@/lib/resilience";
 import { absoluteUrl, robots } from "@/lib/seo";
 
 export async function generateStaticParams() {
-  const products = await commerce.getCollectionProducts("all");
+  // If Shopify is unavailable at build time, build anyway: pages render on first request.
+  const products = await optional(
+    commerce.getCollectionProducts("all"),
+    [],
+    "static product params",
+  );
   return products.map((p) => ({ handle: p.handle }));
 }
 
@@ -73,7 +79,11 @@ export default async function ProductPage({ params }: PageProps<"/products/[hand
   const { handle } = await params;
   const product = await commerce.getProduct(handle);
   if (!product) notFound();
-  const related = await commerce.getProductRecommendations(product.handle);
+  const related = await optional(
+    commerce.getProductRecommendations(product.handle),
+    [],
+    "recommendations",
+  );
 
   return (
     <>

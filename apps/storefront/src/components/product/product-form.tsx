@@ -2,7 +2,10 @@
 
 import type { Product, ProductVariant } from "@darshni/commerce";
 import { Minus, Plus } from "lucide-react";
-import { useEffect, useId, useRef, useState } from "react";
+import Link from "next/link";
+import { useActionState, useEffect, useId, useRef, useState } from "react";
+import { useCart } from "@/components/cart/cart-context";
+import { addToCart } from "@/lib/cart-actions";
 import { cn } from "@/lib/cn";
 import { Price } from "./price";
 import { SizeGuide } from "./size-guide";
@@ -23,8 +26,8 @@ function initialSelection(product: Product): Record<string, string> {
 }
 
 /**
- * Variant selection and purchase controls. Price and availability always come from the
- * selected variant. Cart and checkout arrive in Phase 3, so purchase buttons are disabled.
+ * Variant selection and purchase controls. A real form bound to a Server Action, so it works
+ * without JavaScript. The server resolves the variant from the selected options (ADR-0010).
  */
 export function ProductForm({
   product,
@@ -38,8 +41,21 @@ export function ProductForm({
   const [ctaVisible, setCtaVisible] = useState(true);
   const ctaRef = useRef<HTMLDivElement>(null);
   const qtyId = useId();
+  const formId = useId();
   const variant = findVariant(product, selected);
   const available = variant?.availableForSale ?? false;
+  const [state, formAction, pending] = useActionState(addToCart, null);
+  const { apply, open } = useCart();
+
+  // Reflect each action result in the bag once; open the drawer after a successful add.
+  // (Re-applying an old result later would overwrite newer bag changes.)
+  const handled = useRef<typeof state>(null);
+  useEffect(() => {
+    if (!state || handled.current === state) return;
+    handled.current = state;
+    if (state.cart) apply(state);
+    if (state.added) open();
+  }, [state, apply, open]);
 
   // Restore ?variant= from a shared link, once.
   useEffect(() => {
@@ -75,8 +91,11 @@ export function ProductForm({
     ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`Hi DARSHNI, I have a question about "${product.title}"${variant ? ` (${variant.title})` : ""}.`)}`
     : null;
 
+  const errors = state?.notices.filter((n) => n.kind === "error") ?? [];
+
   return (
-    <div>
+    <form id={formId} action={formAction}>
+      <input type="hidden" name="handle" value={product.handle} />
       <div className="mt-4" aria-live="polite">
         {variant ? <Price price={variant.price} compareAt={variant.compareAtPrice} /> : null}
         <p className={cn("mt-1 text-xs", available ? "text-emerald" : "text-brand")}>
@@ -108,6 +127,9 @@ export function ProductForm({
                 <SizeGuide />
               </div>
             ) : null}
+            {single ? (
+              <input type="hidden" name={`option.${option.name}`} value={option.values[0]} />
+            ) : null}
             {single ? null : (
               <div className="mt-3 flex flex-wrap gap-2">
                 {option.values.map((value) => {
@@ -118,7 +140,7 @@ export function ProductForm({
                     <label key={value} className="relative">
                       <input
                         type="radio"
-                        name={option.name}
+                        name={`option.${option.name}`}
                         value={value}
                         checked={checked}
                         onChange={() => setSelected((s) => ({ ...s, [option.name]: value }))}
@@ -161,6 +183,7 @@ export function ProductForm({
           </button>
           <input
             id={qtyId}
+            name="quantity"
             type="number"
             inputMode="numeric"
             min={1}
@@ -185,24 +208,38 @@ export function ProductForm({
 
       <div ref={ctaRef} className="mt-8 grid gap-3">
         <button
-          type="button"
-          disabled
-          aria-describedby="purchase-note"
+          type="submit"
+          name="intent"
+          value="add"
+          disabled={!available || pending}
           className="h-12 bg-brand text-xs font-medium tracking-[0.2em] text-brand-contrast uppercase disabled:cursor-not-allowed disabled:opacity-60"
         >
-          Add to bag
+          {pending ? "Adding…" : available ? "Add to bag" : "Sold out"}
         </button>
         <button
-          type="button"
-          disabled
-          aria-describedby="purchase-note"
+          type="submit"
+          name="intent"
+          value="checkout"
+          disabled={!available || pending}
           className="h-12 border border-brand text-xs font-medium tracking-[0.2em] text-brand uppercase disabled:cursor-not-allowed disabled:opacity-60"
         >
           Buy now
         </button>
-        <p id="purchase-note" className="text-xs text-ink-muted">
-          Development preview — the bag and checkout open in the next phase.
-        </p>
+        <div role="status" aria-live="polite" className="min-h-5 text-xs">
+          {errors.map((n) => (
+            <p key={n.code + n.message} className="text-brand">
+              {n.message}
+            </p>
+          ))}
+          {state?.added ? (
+            <p className="text-ink-muted">
+              Added to your bag.{" "}
+              <Link href="/cart" className="text-ink underline underline-offset-4">
+                View bag
+              </Link>
+            </p>
+          ) : null}
+        </div>
         <WishlistButton handle={product.handle} title={product.title} variant="full" />
         {whatsappHref ? (
           <a
@@ -231,13 +268,16 @@ export function ProductForm({
           {variant ? <Price price={variant.price} compareAt={variant.compareAtPrice} /> : null}
         </div>
         <button
-          type="button"
-          disabled
+          type="submit"
+          form={formId}
+          name="intent"
+          value="add"
+          disabled={!available || pending}
           className="h-11 shrink-0 bg-brand px-5 text-xs font-medium tracking-[0.2em] text-brand-contrast uppercase disabled:opacity-60"
         >
-          Add to bag
+          {available ? "Add to bag" : "Sold out"}
         </button>
       </div>
-    </div>
+    </form>
   );
 }

@@ -3,12 +3,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { commerce } from "@/lib/commerce";
+import { optional } from "@/lib/resilience";
 
 type Props = Extract<HomepageSection, { type: "collections" }>;
 
 export async function Collections({ heading, collectionHandles }: Props) {
   const collections = (
-    await Promise.all(collectionHandles.map((h) => commerce.getCollection(h)))
+    await Promise.all(
+      collectionHandles.map((h) =>
+        optional(commerce.getCollection(h), null, `homepage collection ${h}`),
+      ),
+    )
   ).filter((c): c is Collection => c !== null);
   if (collections.length === 0) return null;
 

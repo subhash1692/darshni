@@ -1,6 +1,7 @@
 import type { MenuItem } from "@darshni/commerce";
-import { Heart, Search, ShoppingBag, User } from "lucide-react";
+import { Heart, Search, User } from "lucide-react";
 import Link from "next/link";
+import { CartButton } from "@/components/cart/cart-button";
 import { DesktopNav } from "./desktop-nav";
 import { Logo } from "./logo";
 import { MobileMenu } from "./mobile-menu";
@@ -27,9 +28,7 @@ export function Header({ menu }: { menu: MenuItem[] }) {
             <Link href="/wishlist" className={iconLink} aria-label="Wishlist">
               <Heart aria-hidden className="size-5" strokeWidth={1.5} />
             </Link>
-            <Link href="/cart" className={iconLink} aria-label="Shopping bag">
-              <ShoppingBag aria-hidden className="size-5" strokeWidth={1.5} />
-            </Link>
+            <CartButton className={iconLink} />
           </div>
         </div>
         <DesktopNav items={menu} />

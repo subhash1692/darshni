@@ -1,3 +1,4 @@
+import { fixtureCart } from "./fixtures/cart.ts";
 import { runQuery, searchScores } from "./fixtures/catalog.ts";
 import { collectionSeeds, sampleCollections } from "./fixtures/collections.ts";
 import { sampleHomepage } from "./fixtures/homepage.ts";
@@ -17,6 +18,7 @@ function productsIn(handle: string): Product[] | null {
 /** Serves labelled sample data. Used for local development and tests — no credentials. */
 export const fixtureProvider: CommerceProvider = {
   name: "fixture",
+  cart: fixtureCart,
 
   async getHomepage() {
     return sampleHomepage;
