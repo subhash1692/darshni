@@ -29,7 +29,7 @@ export const sampleMenus: Menu[] = [
               { title: "Wedding", href: c("the-wedding-edit"), items: [] },
               { title: "Festive", href: c("festive-heritage"), items: [] },
               { title: "Party", href: c("party-wear"), items: [] },
-              { title: "Everyday", href: c("all"), items: [] },
+              { title: "Everyday", href: c("everyday"), items: [] },
             ],
           },
           {

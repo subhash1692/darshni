@@ -6,11 +6,18 @@ interface CollectionSeed {
   title: string;
   description: string;
   tone: SampleTone;
-  /** Products are included by tag — mirrors Shopify automated collections. */
-  tag: string;
+  /** Products are included by tag — mirrors Shopify automated collections. Null = all products. */
+  tag: string | null;
 }
 
 export const collectionSeeds: CollectionSeed[] = [
+  {
+    handle: "all",
+    title: "All Products",
+    description: "The complete DARSHNI collection.",
+    tone: "burgundy",
+    tag: null,
+  },
   {
     handle: "new-arrivals",
     title: "New Arrivals",
@@ -53,36 +60,55 @@ export const collectionSeeds: CollectionSeed[] = [
     tone: "charcoal",
     tag: "party-wear",
   },
-  { handle: "lehengas", title: "Lehengas", description: "", tone: "emerald", tag: "lehenga" },
+  {
+    handle: "lehengas",
+    title: "Lehengas",
+    description: "Sample collection description.",
+    tone: "emerald",
+    tag: "lehenga",
+  },
   {
     handle: "anarkali-suits",
     title: "Anarkali Suits",
-    description: "",
+    description: "Sample collection description.",
     tone: "ivory",
     tag: "anarkali",
   },
   {
     handle: "salwar-kameez",
     title: "Salwar Kameez",
-    description: "",
+    description: "Sample collection description.",
     tone: "sage",
     tag: "salwar-kameez",
   },
   {
     handle: "indo-western",
     title: "Indo-Western",
-    description: "",
+    description: "Sample collection description.",
     tone: "charcoal",
     tag: "indo-western",
   },
   {
     handle: "party-wear",
     title: "Party Wear",
-    description: "",
+    description: "Sample collection description.",
     tone: "burgundy",
     tag: "party-wear",
   },
-  { handle: "unstitched", title: "Unstitched", description: "", tone: "ivory", tag: "unstitched" },
+  {
+    handle: "unstitched",
+    title: "Unstitched",
+    description: "Sample collection description.",
+    tone: "ivory",
+    tag: "unstitched",
+  },
+  {
+    handle: "everyday",
+    title: "Everyday",
+    description: "Easy cottons and light kurta sets for every day.",
+    tone: "sage",
+    tag: "everyday",
+  },
 ];
 
 export const sampleCollections: Collection[] = collectionSeeds.map((c) => ({

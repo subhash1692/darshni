@@ -13,8 +13,7 @@ export function Hero({ eyebrow, heading, body, primaryCta, secondaryCta, image }
           alt={image.altText}
           fill
           sizes="100vw"
-          loading="eager"
-          fetchPriority="high"
+          preload
           className="object-cover"
         />
         <div className="absolute inset-0 bg-charcoal/45" />

@@ -7,7 +7,13 @@ describe("parseEnv", () => {
       commerceProvider: "fixture",
       siteUrl: "http://localhost:3000",
       allowIndexing: false,
+      whatsappNumber: null,
     });
+  });
+
+  it("validates the WhatsApp number format", () => {
+    expect(parseEnv({ WHATSAPP_NUMBER: "919876543210" }).whatsappNumber).toBe("919876543210");
+    expect(() => parseEnv({ WHATSAPP_NUMBER: "+91 98765 43210" })).toThrow(/WHATSAPP_NUMBER/);
   });
 
   it("rejects unknown providers", () => {

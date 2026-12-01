@@ -27,7 +27,7 @@ export async function Collections({ heading, collectionHandles }: Props) {
                       alt=""
                       fill
                       sizes="(min-width: 768px) 33vw, 100vw"
-                      className="duration-slow object-cover transition-transform ease-brand group-hover:scale-[1.03] motion-reduce:transition-none"
+                      className="object-cover transition-transform duration-(--duration-slow) ease-brand group-hover:scale-[1.03] motion-reduce:transition-none"
                     />
                   ) : null}
                 </div>

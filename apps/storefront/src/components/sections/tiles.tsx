@@ -35,7 +35,7 @@ export function Tiles({ id, heading, layout, tiles }: Props) {
                       ? "(min-width: 1024px) 16vw, (min-width: 640px) 33vw, 50vw"
                       : "(min-width: 1024px) 25vw, 50vw"
                   }
-                  className="duration-slow object-cover transition-transform ease-brand group-hover:scale-[1.03] motion-reduce:transition-none"
+                  className="object-cover transition-transform duration-(--duration-slow) ease-brand group-hover:scale-[1.03] motion-reduce:transition-none"
                 />
               </div>
               <p className="mt-3 text-center font-serif text-lg text-ink md:text-xl">

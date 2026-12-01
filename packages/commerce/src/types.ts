@@ -32,6 +32,7 @@ export interface SelectedOption {
 export interface ProductVariant {
   id: string;
   title: string;
+  sku: string | null;
   availableForSale: boolean;
   price: Money;
   compareAtPrice: Money | null;
@@ -47,12 +48,20 @@ export interface Product {
   priceRange: { min: Money; max: Money };
   compareAtPrice: Money | null;
   images: Image[];
+  options: ProductOption[];
   variants: ProductVariant[];
   tags: string[];
+  /** ISO 8601. Used for "newest" sorting. */
+  createdAt: string;
   /** Merchandising attributes (Shopify metafields later): fabric, occasion, etc. */
   attributes: Record<string, string>;
   /** True for fixture data. UI must label sample products visibly. */
   isSample: boolean;
+}
+
+export interface ProductOption {
+  name: string;
+  values: string[];
 }
 
 export interface Collection {
@@ -112,4 +121,55 @@ export interface Homepage {
   announcements: string[];
   sections: HomepageSection[];
   isSample: boolean;
+}
+
+/* ---------- Catalogue queries (mirrors Shopify Storefront filtering; see ADR-0007) ---------- */
+
+/** One filter condition. Same-group conditions are OR'd; different groups are AND'd. */
+export type FilterInput =
+  | { available: boolean }
+  | { price: { min?: number | undefined; max?: number | undefined } }
+  | { variantOption: { name: string; value: string } }
+  /** Product attribute, e.g. fabric or occasion (a Shopify metafield in Phase 3). */
+  | { attribute: { key: string; value: string } };
+
+export interface FilterValue {
+  id: string;
+  label: string;
+  count: number;
+  input: FilterInput;
+}
+
+export interface Filter {
+  id: string;
+  label: string;
+  type: "LIST" | "PRICE_RANGE" | "BOOLEAN";
+  values: FilterValue[];
+}
+
+export type SortKey =
+  "featured" | "best-selling" | "newest" | "price-asc" | "price-desc" | "relevance";
+
+export interface ProductQuery {
+  filters?: FilterInput[] | undefined;
+  sort?: SortKey | undefined;
+  first?: number | undefined;
+  after?: string | undefined;
+  before?: string | undefined;
+}
+
+export interface PageInfo {
+  hasNextPage: boolean;
+  hasPreviousPage: boolean;
+  startCursor: string | null;
+  endCursor: string | null;
+}
+
+export interface ProductConnection {
+  products: Product[];
+  /** Available filters with counts for the current query. */
+  filters: Filter[];
+  pageInfo: PageInfo;
+  /** Total matching products. Null where the backend can't provide it (Shopify collections). */
+  totalCount: number | null;
 }

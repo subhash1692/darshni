@@ -84,7 +84,11 @@ export const sampleHomepage: Homepage = {
           href: c("party-wear"),
           image: sampleImage("Party", "charcoal", "square"),
         },
-        { title: "Everyday", href: c("all"), image: sampleImage("Everyday", "sage", "square") },
+        {
+          title: "Everyday",
+          href: c("everyday"),
+          image: sampleImage("Everyday", "sage", "square"),
+        },
       ],
     },
     {
