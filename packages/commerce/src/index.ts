@@ -13,3 +13,4 @@ export type {
   CartApi,
 } from "./cart.ts";
 export { cartIsPurchasable } from "./cart.ts";
+export { variantForOptions } from "./variants.ts";

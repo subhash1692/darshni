@@ -11,6 +11,10 @@
 | Integration         | Vitest against Shopify dev store or Shopify's mock.shop | ShopifyProvider queries and mapping                                | Phase 3, on DEV                |
 | Manual / controlled | Shopify test orders                                     | Payment, shipping, refunds, COD                                    | Phase 4, on DEV                |
 
+## Real-store contract test
+
+`pnpm --filter @darshni/commerce test:integration` also runs every Storefront query against the real DARSHNI store when `SHOPIFY_STORE_DOMAIN` and `SHOPIFY_STOREFRONT_PRIVATE_TOKEN` are set (local only, skipped in CI). mock.shop is more permissive than a real headless token, so run this after changing any query.
+
 ## Principles
 
 - Fixture data is the default test data; tests never need live credentials.

@@ -1,6 +1,11 @@
 "use server";
 
-import { cartIsPurchasable, type CartNotice, type CartResult } from "@darshni/commerce";
+import {
+  cartIsPurchasable,
+  variantForOptions,
+  type CartNotice,
+  type CartResult,
+} from "@darshni/commerce";
 import { revalidatePath } from "next/cache";
 import { redirect, unstable_rethrow } from "next/navigation";
 import { z } from "zod";
@@ -108,9 +113,7 @@ async function addToCartUnguarded(_prev: CartState | null, form: FormData): Prom
   for (const [key, value] of form) {
     if (key.startsWith("option.") && typeof value === "string") selected.set(key.slice(7), value);
   }
-  const variant = product.variants.find((v) =>
-    v.selectedOptions.every((o) => selected.get(o.name) === o.value),
-  );
+  const variant = variantForOptions(product, selected);
   if (!variant) return { cart: null, notices: [error("Please choose a size.")] };
   if (!variant.availableForSale)
     return { cart: null, notices: [error("This size is sold out.", "MERCHANDISE_OUT_OF_STOCK")] };
