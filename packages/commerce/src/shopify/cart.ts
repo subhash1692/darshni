@@ -49,7 +49,6 @@ const CART_FIELDS = /* GraphQL */ `
             id
             title
             availableForSale
-            quantityAvailable
             selectedOptions {
               name
               value
@@ -105,7 +104,6 @@ interface ShopifyCart {
         id: string;
         title: string;
         availableForSale: boolean;
-        quantityAvailable: number | null;
         selectedOptions: Array<{ name: string; value: string }>;
         image: ShopifyImage | null;
         product: { handle: string; title: string; featuredImage: ShopifyImage | null };
@@ -144,7 +142,10 @@ export function mapCart(c: ShopifyCart): Cart {
           variantTitle: l.merchandise.title,
           selectedOptions: l.merchandise.selectedOptions,
           availableForSale: l.merchandise.availableForSale,
-          quantityAvailable: l.merchandise.quantityAvailable,
+          // Not queried: it needs the unauthenticated_read_product_inventory scope, which
+          // headless tokens may lack (found on the live store). Stock limits still reach the
+          // shopper through Shopify's cart warnings (MERCHANDISE_NOT_ENOUGH_STOCK).
+          quantityAvailable: null,
           product: {
             handle: l.merchandise.product.handle,
             title: l.merchandise.product.title,

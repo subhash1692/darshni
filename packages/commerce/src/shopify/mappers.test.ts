@@ -74,6 +74,28 @@ describe("mapProduct", () => {
   it("maps options", () => {
     expect(p.options).toEqual([{ name: "Size", values: ["S", "M"] }]);
   });
+
+  it("hides Shopify's placeholder option on products without variants", () => {
+    const [variant] = raw.variants.nodes;
+    if (!variant) throw new Error("fixture variant missing");
+    const single = mapProduct({
+      ...raw,
+      options: [{ name: "Title", optionValues: [{ name: "Default Title" }] }],
+      variants: {
+        nodes: [
+          {
+            ...variant,
+            title: "Default Title",
+            selectedOptions: [{ name: "Title", value: "Default Title" }],
+          },
+        ],
+      },
+    });
+    expect(single.options).toEqual([]);
+    expect(single.variants[0]?.selectedOptions).toEqual([
+      { name: "Title", value: "Default Title" },
+    ]);
+  });
 });
 
 describe("filters", () => {

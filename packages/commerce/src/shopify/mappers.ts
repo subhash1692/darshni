@@ -137,7 +137,10 @@ export function mapProduct(p: ShopifyProduct): Product {
     images: p.images.nodes.map((i, n) =>
       image(i, n === 0 ? p.title : `${p.title} — image ${n + 1}`),
     ),
-    options: p.options.map((o) => ({ name: o.name, values: o.optionValues.map((v) => v.name) })),
+    // Products without variants have Shopify's placeholder option "Title: Default Title".
+    options: p.options
+      .filter((o) => !(o.optionValues.length === 1 && o.optionValues[0]?.name === "Default Title"))
+      .map((o) => ({ name: o.name, values: o.optionValues.map((v) => v.name) })),
     variants: p.variants.nodes.map((v) => ({
       id: v.id,
       title: v.title,

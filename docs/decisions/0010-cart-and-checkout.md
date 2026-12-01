@@ -23,3 +23,7 @@ Phase 3b adds the bag and checkout. Verified by schema introspection on Storefro
 - Payment, totals, taxes and order creation stay entirely in Shopify checkout.
 - Order confirmation is Shopify's; a browser returning from checkout is not treated as proof of payment (Phase 4 uses webhooks for analytics).
 - Rate limiting of cart actions relies on Shopify's buyer-IP protections for now; revisit if abuse appears.
+
+## Amendment (2026-12-01)
+
+The live store's headless token lacks `unauthenticated_read_product_inventory`, so querying `quantityAvailable` failed with `ACCESS_DENIED` (mock.shop allowed it). The cart no longer queries it; stock limits reach shoppers through Shopify's `MERCHANDISE_NOT_ENOUGH_STOCK` / `MERCHANDISE_OUT_OF_STOCK` warnings. A local-only integration test now runs every query against the real store with its own scopes (`store.integration.test.ts`).
