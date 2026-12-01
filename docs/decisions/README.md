@@ -1,0 +1,12 @@
+# Architecture Decision Records
+
+| ADR                                           | Title                                           | Status   |
+| --------------------------------------------- | ----------------------------------------------- | -------- |
+| [0001](0001-headless-shopify.md)              | Headless Shopify as commerce engine             | Accepted |
+| [0002](0002-monorepo-pnpm-turborepo.md)       | Monorepo with pnpm + Turborepo                  | Accepted |
+| [0003](0003-commerce-provider-abstraction.md) | Commerce provider abstraction with fixture mode | Accepted |
+| [0004](0004-environments-and-promotion.md)    | Environments: Local → DEV → main                | Accepted |
+| [0005](0005-no-database-initially.md)         | No application database initially               | Accepted |
+| [0006](0006-design-tokens.md)                 | Design tokens as a package consumed by Tailwind | Accepted |
+
+Format: Context → Decision → Consequences. New ADRs are numbered sequentially and never rewritten; superseded ones are marked as such.
