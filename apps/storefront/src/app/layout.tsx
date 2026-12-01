@@ -24,6 +24,13 @@ const display = Cormorant_Garamond({
 
 const body = DM_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
+/**
+ * Pages built from Shopify data refresh at least every 5 minutes (ISR). Next.js does not
+ * derive this from the Storefront API requests (they are POSTs), so it is declared here and
+ * inherited by every route; webhooks (ADR-0012) refresh sooner.
+ */
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   metadataBase: new URL(env.siteUrl),
   title: { default: `${site.name} — ${site.tagline}`, template: `%s | ${site.name}` },
