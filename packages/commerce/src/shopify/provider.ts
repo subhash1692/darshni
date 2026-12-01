@@ -1,6 +1,7 @@
 import { sampleHomepage } from "../fixtures/homepage.ts";
 import type { CommerceProvider } from "../provider.ts";
 import type { Collection, PageInfo, ProductConnection, ProductQuery } from "../types.ts";
+import { createShopifyCart } from "./cart.ts";
 import { createShopifyClient, type ShopifyConfig, type ShopifyRequest } from "./client.ts";
 import {
   allProductsSort,
@@ -81,6 +82,7 @@ export function createShopifyProvider(
 
   const provider: CommerceProvider = {
     name: "shopify",
+    cart: createShopifyCart(shopify),
 
     async getHomepage() {
       // Until the homepage metaobject (Phase 3d), the layout stays sample content and says so.

@@ -2,8 +2,27 @@ import type { Product } from "@darshni/commerce";
 import { getCommerceProvider } from "@darshni/commerce/server";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it } from "vitest";
-import { ProductForm } from "./product-form";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { CartProvider } from "@/components/cart/cart-context";
+import { ProductForm as Form } from "./product-form";
+
+// Server Actions run on the server; component tests only check the form's wiring.
+vi.mock("@/lib/cart-actions", () => ({
+  addToCart: vi.fn(async () => ({ cart: null, notices: [] })),
+  updateLine: vi.fn(),
+  removeLine: vi.fn(),
+  applyDiscount: vi.fn(),
+  removeDiscount: vi.fn(),
+  checkout: vi.fn(),
+}));
+
+function ProductForm(props: React.ComponentProps<typeof Form>) {
+  return (
+    <CartProvider>
+      <Form {...props} />
+    </CartProvider>
+  );
+}
 
 async function product(handle: string): Promise<Product> {
   const p = await getCommerceProvider("fixture").getProduct(handle);
@@ -12,6 +31,10 @@ async function product(handle: string): Promise<Product> {
 }
 
 beforeEach(() => {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async () => Response.json({ cart: null })),
+  );
   window.localStorage.clear();
   window.history.replaceState(null, "", "/");
 });
@@ -46,7 +69,38 @@ describe("ProductForm", () => {
     expect(await screen.findByRole("radio", { name: "L" })).toBeChecked();
   });
 
-  it("keeps purchase disabled until the cart exists and bounds quantity", async () => {
+  it("submits the handle, options and quantity, never a price", async () => {
+    const { container } = render(
+      <ProductForm
+        product={await product("burgundy-velvet-straight-suit")}
+        whatsappNumber={null}
+      />,
+    );
+    const form = container.querySelector("form");
+    if (!form) throw new Error("form missing");
+    const data = new FormData(form);
+    expect(data.get("handle")).toBe("burgundy-velvet-straight-suit");
+    expect(data.get("option.Size")).toBe("XS");
+    expect(data.get("option.Colour")).toBe("Burgundy");
+    expect(data.get("quantity")).toBe("1");
+    expect([...data.keys()].some((k) => /price|amount/i.test(k))).toBe(false);
+  });
+
+  it("enables purchase for available sizes and disables it for sold-out ones", async () => {
+    const user = userEvent.setup();
+    render(
+      <ProductForm
+        product={await product("charcoal-georgette-palazzo-suit")}
+        whatsappNumber={null}
+      />,
+    );
+    expect(screen.getAllByRole("button", { name: "Add to bag", hidden: true })[0]).toBeEnabled();
+    await user.click(screen.getByRole("radio", { name: "S, sold out" }));
+    expect(screen.getAllByRole("button", { name: "Sold out", hidden: true })[0]).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Buy now" })).toBeDisabled();
+  });
+
+  it("bounds quantity between 1 and 10", async () => {
     const user = userEvent.setup();
     render(
       <ProductForm
@@ -54,8 +108,6 @@ describe("ProductForm", () => {
         whatsappNumber={null}
       />,
     );
-    for (const b of screen.getAllByRole("button", { name: "Add to bag", hidden: true }))
-      expect(b).toBeDisabled();
     expect(screen.getByRole("button", { name: "Decrease quantity" })).toBeDisabled();
     await user.click(screen.getByRole("button", { name: "Increase quantity" }));
     expect(screen.getByLabelText("Quantity")).toHaveValue(2);

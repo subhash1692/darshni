@@ -1,3 +1,4 @@
+import type { CartApi } from "./cart.ts";
 import type {
   Collection,
   Homepage,
@@ -26,4 +27,6 @@ export interface CommerceProvider {
   /** Products in the same order as the handles; unknown handles are skipped. */
   getProductsByHandles(handles: string[]): Promise<Product[]>;
   getProductRecommendations(handle: string): Promise<Product[]>;
+  /** Buyer-specific; never cached (ADR-0010). */
+  cart: CartApi;
 }

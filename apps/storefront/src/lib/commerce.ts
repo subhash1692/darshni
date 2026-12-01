@@ -23,4 +23,6 @@ export const commerce: CommerceProvider = {
   getProduct: cache(provider.getProduct),
   getProductsByHandles: cache(provider.getProductsByHandles),
   getProductRecommendations: cache(provider.getProductRecommendations),
+  // Buyer-specific: deliberately not memoised (ADR-0010).
+  cart: provider.cart,
 };

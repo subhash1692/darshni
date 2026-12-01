@@ -10,7 +10,7 @@ test.describe("product page", () => {
       "Charcoal Georgette Palazzo Suit",
     );
     await expect(page.getByText("Sample product", { exact: true })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Add to bag" }).first()).toBeDisabled();
+    await expect(page.getByRole("button", { name: "Add to bag" }).first()).toBeEnabled();
     await expectNoA11yViolations(page);
     await expectNoHorizontalOverflow(page);
   });

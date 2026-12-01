@@ -14,12 +14,12 @@ Delivered in four reviewable steps. Each step passes all checks before the next 
 8. ✅ Unit tests for mappers; integration tests against mock.shop (separate CI job)
 9. ✅ Shopify setup guide: menus, metafields, filters, `all` collection
 
-## 3b. Cart and checkout
+## 3b. Cart and checkout — done
 
-10. Cart via Storefront Cart API: create, add, update, remove, discount codes, cart cookie
-11. Cart drawer and cart page; warnings for price, stock and availability changes
-12. Fresh `checkoutUrl` on checkout; redirect to Shopify hosted checkout
-13. Buyer IP forwarded on cart requests
+10. ✅ Cart via Storefront Cart API: create, add, update, remove, discount codes, cart cookie
+11. ✅ Cart drawer and cart page; warnings for price, stock and availability changes
+12. ✅ Fresh `checkoutUrl` on checkout; redirect to Shopify hosted checkout
+13. ✅ Buyer IP forwarded on cart requests
 
 ## 3c. Customer accounts
 

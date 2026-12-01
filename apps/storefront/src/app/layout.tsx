@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
+import { CartProvider } from "@/components/cart/cart-context";
+import { CartDrawer } from "@/components/cart/cart-drawer";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
@@ -52,23 +54,26 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en-IN" className={`${display.variable} ${body.variable}`}>
       <body className="flex min-h-dvh flex-col">
-        <a
-          href="#main"
-          className="sr-only z-50 bg-brand px-4 py-2 text-brand-contrast focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
-        >
-          Skip to content
-        </a>
-        {commerce.name === "fixture" ? (
-          <SampleNotice scope="all" />
-        ) : home.isSample ? (
-          <SampleNotice scope="homepage" />
-        ) : null}
-        <AnnouncementBar messages={home.announcements} />
-        <Header menu={mainMenu?.items.length ? mainMenu.items : FALLBACK_MENU} />
-        <main id="main" className="flex-1">
-          {children}
-        </main>
-        <Footer menu={footerMenu?.items ?? []} />
+        <CartProvider>
+          <a
+            href="#main"
+            className="sr-only z-50 bg-brand px-4 py-2 text-brand-contrast focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+          >
+            Skip to content
+          </a>
+          {commerce.name === "fixture" ? (
+            <SampleNotice scope="all" />
+          ) : home.isSample ? (
+            <SampleNotice scope="homepage" />
+          ) : null}
+          <AnnouncementBar messages={home.announcements} />
+          <Header menu={mainMenu?.items.length ? mainMenu.items : FALLBACK_MENU} />
+          <main id="main" className="flex-1">
+            {children}
+          </main>
+          <Footer menu={footerMenu?.items ?? []} />
+          <CartDrawer />
+        </CartProvider>
         <JsonLd data={organizationJsonLd} />
       </body>
     </html>
