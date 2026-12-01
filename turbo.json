@@ -1,0 +1,25 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "globalEnv": [
+    "COMMERCE_PROVIDER",
+    "NEXT_PUBLIC_SITE_URL",
+    "NEXT_PUBLIC_ALLOW_INDEXING",
+    "VERCEL_ENV"
+  ],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": [".next/**", "!.next/cache/**"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "lint": {},
+    "typecheck": {},
+    "test": {},
+    "e2e": {
+      "cache": false
+    }
+  }
+}

@@ -1,0 +1,33 @@
+name: Branch Naming Policy
+
+on:
+  pull_request:
+    branches: [DEV, main]
+
+permissions: {}
+
+jobs:
+  validate-branch-name:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate head branch name
+        env:
+          BRANCH: ${{ github.head_ref }}
+          BASE: ${{ github.base_ref }}
+        run: |
+          echo "Head: $BRANCH  Base: $BASE"
+          PATTERN='^(features|releases|hotfix|bugfix)/ID-[0-9]+_.+$'
+          # DEV → main is the promotion step; everything else must come from a named branch.
+          if [[ "$BRANCH" == "DEV" && "$BASE" == "main" ]]; then
+            echo "✅ DEV → main promotion — allowed."
+          elif [[ "$BRANCH" == dependabot/* && "$BASE" == "DEV" ]]; then
+            # Dependabot cannot use our prefixes; its PRs may only target DEV.
+            echo "✅ Dependabot update into DEV — allowed."
+          elif [[ "$BRANCH" =~ $PATTERN ]]; then
+            echo "✅ '$BRANCH' matches the naming policy."
+          else
+            echo "::error::Branch '$BRANCH' does not match the required naming policy."
+            echo "Expected: <features|releases|hotfix|bugfix>/ID-<number>_<Summary>"
+            echo "Example:  features/ID-1_Phase1Foundation"
+            exit 1
+          fi
