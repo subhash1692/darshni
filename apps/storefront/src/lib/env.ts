@@ -1,8 +1,9 @@
+import "server-only";
 import { z } from "zod";
 
 /**
  * Environment validation. Fails fast with a readable message.
- * Server-only values are read in lib/commerce.ts (guarded by "server-only").
+ * Server-only: this module holds the Shopify token, so it must never reach the browser.
  */
 
 const schema = z
@@ -16,8 +17,39 @@ const schema = z
       .string()
       .regex(/^[1-9]\d{9,14}$/, "must be digits only, with country code, e.g. 919876543210")
       .optional(),
+    /** e.g. darshni.myshopify.com, or mock.shop for development. */
+    SHOPIFY_STORE_DOMAIN: z
+      .string()
+      .regex(
+        /^(mock\.shop|[a-z0-9][a-z0-9-]*\.myshopify\.com)$/,
+        "must be <store>.myshopify.com or mock.shop",
+      )
+      .optional(),
+    SHOPIFY_STOREFRONT_API_VERSION: z
+      .string()
+      .regex(/^\d{4}-(01|04|07|10)$/, "must be a quarterly version like 2026-10")
+      .default("2026-10"),
+    SHOPIFY_STOREFRONT_PRIVATE_TOKEN: z.string().min(20).optional(),
   })
   .superRefine((env, ctx) => {
+    if (env.COMMERCE_PROVIDER === "shopify") {
+      if (!env.SHOPIFY_STORE_DOMAIN) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["SHOPIFY_STORE_DOMAIN"],
+          message: "is required when COMMERCE_PROVIDER=shopify",
+        });
+      } else if (
+        env.SHOPIFY_STORE_DOMAIN !== "mock.shop" &&
+        !env.SHOPIFY_STOREFRONT_PRIVATE_TOKEN
+      ) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["SHOPIFY_STOREFRONT_PRIVATE_TOKEN"],
+          message: "is required for a real Shopify store",
+        });
+      }
+    }
     if (env.VERCEL_ENV && !env.NEXT_PUBLIC_SITE_URL) {
       ctx.addIssue({
         code: "custom",
@@ -33,6 +65,7 @@ export interface AppEnv {
   /** Only production may be indexed — enforced even if the flag is mis-set elsewhere. */
   allowIndexing: boolean;
   whatsappNumber: string | null;
+  shopify: { storeDomain: string; apiVersion: string; privateToken: string | undefined } | null;
 }
 
 export function parseEnv(raw: Record<string, string | undefined>): AppEnv {
@@ -48,6 +81,13 @@ export function parseEnv(raw: Record<string, string | undefined>): AppEnv {
     siteUrl: (env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
     allowIndexing: env.NEXT_PUBLIC_ALLOW_INDEXING === "true" && isProductionDeploy,
     whatsappNumber: env.WHATSAPP_NUMBER ?? null,
+    shopify: env.SHOPIFY_STORE_DOMAIN
+      ? {
+          storeDomain: env.SHOPIFY_STORE_DOMAIN,
+          apiVersion: env.SHOPIFY_STOREFRONT_API_VERSION,
+          privateToken: env.SHOPIFY_STOREFRONT_PRIVATE_TOKEN,
+        }
+      : null,
   };
 }
 
@@ -57,4 +97,7 @@ export const env: AppEnv = parseEnv({
   NEXT_PUBLIC_ALLOW_INDEXING: process.env.NEXT_PUBLIC_ALLOW_INDEXING,
   VERCEL_ENV: process.env.VERCEL_ENV,
   WHATSAPP_NUMBER: process.env.WHATSAPP_NUMBER || undefined,
+  SHOPIFY_STORE_DOMAIN: process.env.SHOPIFY_STORE_DOMAIN || undefined,
+  SHOPIFY_STOREFRONT_API_VERSION: process.env.SHOPIFY_STOREFRONT_API_VERSION || undefined,
+  SHOPIFY_STOREFRONT_PRIVATE_TOKEN: process.env.SHOPIFY_STOREFRONT_PRIVATE_TOKEN || undefined,
 });

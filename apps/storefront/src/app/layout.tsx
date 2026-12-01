@@ -29,6 +29,9 @@ export const metadata: Metadata = {
   robots: robots(true),
 };
 
+/** Used if the store has no main menu yet, so navigation is never empty. */
+const FALLBACK_MENU = [{ title: "Shop all", href: "/collections/all", items: [] }];
+
 export const viewport: Viewport = { themeColor: "#501C32" };
 
 const organizationJsonLd = {
@@ -55,9 +58,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         >
           Skip to content
         </a>
-        {commerce.name === "fixture" ? <SampleNotice /> : null}
+        {commerce.name === "fixture" ? (
+          <SampleNotice scope="all" />
+        ) : home.isSample ? (
+          <SampleNotice scope="homepage" />
+        ) : null}
         <AnnouncementBar messages={home.announcements} />
-        <Header menu={mainMenu?.items ?? []} />
+        <Header menu={mainMenu?.items.length ? mainMenu.items : FALLBACK_MENU} />
         <main id="main" className="flex-1">
           {children}
         </main>

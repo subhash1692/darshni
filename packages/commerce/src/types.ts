@@ -4,7 +4,8 @@
  * never on Shopify GraphQL types. Only provider implementations map between the two.
  */
 
-export type CurrencyCode = "INR";
+/** ISO 4217 code. INR for DARSHNI; other currencies appear in development stores (e.g. mock.shop uses CAD). */
+export type CurrencyCode = string;
 
 export interface Money {
   /** Decimal string, as Shopify returns it, e.g. "6490.0". Never computed client-side. */

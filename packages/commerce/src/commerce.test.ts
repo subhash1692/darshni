@@ -33,8 +33,11 @@ describe("getCommerceProvider", () => {
     expect(getCommerceProvider("fixture").name).toBe("fixture");
   });
 
-  it("fails clearly for shopify until Phase 3", () => {
-    expect(() => getCommerceProvider("shopify")).toThrow(/Phase 3/);
+  it("requires configuration for shopify", () => {
+    expect(() => getCommerceProvider("shopify")).toThrow(/store domain/);
+    expect(
+      getCommerceProvider("shopify", { storeDomain: "mock.shop", apiVersion: "2026-10" }).name,
+    ).toBe("shopify");
   });
 });
 

@@ -8,6 +8,26 @@ describe("parseEnv", () => {
       siteUrl: "http://localhost:3000",
       allowIndexing: false,
       whatsappNumber: null,
+      shopify: null,
+    });
+  });
+
+  it("requires a store and token for the Shopify provider", () => {
+    expect(() => parseEnv({ COMMERCE_PROVIDER: "shopify" })).toThrow(/SHOPIFY_STORE_DOMAIN/);
+    expect(() =>
+      parseEnv({ COMMERCE_PROVIDER: "shopify", SHOPIFY_STORE_DOMAIN: "darshni.myshopify.com" }),
+    ).toThrow(/SHOPIFY_STOREFRONT_PRIVATE_TOKEN/);
+    expect(() => parseEnv({ SHOPIFY_STORE_DOMAIN: "evil.example.com" })).toThrow(
+      /SHOPIFY_STORE_DOMAIN/,
+    );
+  });
+
+  it("accepts mock.shop without a token and defaults the API version", () => {
+    const env = parseEnv({ COMMERCE_PROVIDER: "shopify", SHOPIFY_STORE_DOMAIN: "mock.shop" });
+    expect(env.shopify).toEqual({
+      storeDomain: "mock.shop",
+      apiVersion: "2026-10",
+      privateToken: undefined,
     });
   });
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { SORT_OPTIONS, type SortKey } from "@darshni/commerce";
+import { sortOptionsFor, type SortKey } from "@darshni/commerce";
 import { useId } from "react";
 
 /** Lives outside the filter form visually; joins it through the `form` attribute. */
@@ -14,7 +14,7 @@ export function SortSelect({
   isSearch: boolean;
 }) {
   const id = useId();
-  const options = SORT_OPTIONS.filter((o) => isSearch || !o.searchOnly);
+  const options = sortOptionsFor(isSearch ? "search" : "collection");
   const fallback = isSearch ? "relevance" : "featured";
 
   return (
