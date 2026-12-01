@@ -78,6 +78,25 @@ test.describe("bag", () => {
     await expect(page.getByRole("main").getByText("Your bag is empty")).toBeVisible();
   });
 
+  test("the bag page runs under a strict nonce CSP with no violations", async ({ page }) => {
+    const violations: string[] = [];
+    page.on("console", (m) => {
+      if (/Content Security Policy|CSP/i.test(m.text())) violations.push(m.text());
+    });
+    await addToBag(page);
+    const res = await page.goto("/cart");
+    const csp = res?.headers()["content-security-policy"] ?? "";
+    expect(csp).toMatch(/script-src 'self' 'nonce-[^']+' 'strict-dynamic'/);
+    expect(csp).not.toMatch(/script-src[^;]*'unsafe-inline'/);
+    // Interactivity proves the nonce reached every script.
+    await page.getByLabel("Qty").selectOption("2");
+    await page.getByRole("button", { name: /Update/ }).click();
+    await expect(page.getByLabel("Qty")).toHaveValue("2");
+    await page.getByRole("link", { name: /Shopping bag/ }).click();
+    await expect(page.getByRole("dialog", { name: /Your bag/ })).toBeVisible();
+    expect(violations).toEqual([]);
+  });
+
   test("sold-out sizes can't be added", async ({ page }) => {
     await page.goto("/products/charcoal-velvet-lehenga");
     await expect(page.getByRole("button", { name: "Sold out" }).first()).toBeDisabled();

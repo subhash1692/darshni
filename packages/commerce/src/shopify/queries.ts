@@ -149,3 +149,17 @@ export const MENU_QUERY = `
     menu(handle: $handle) { items { ${MENU_ITEM} items { ${MENU_ITEM} items { ${MENU_ITEM} } } } }
   }
 `;
+
+const POLICY_FIELDS = `title handle body`;
+export const POLICIES_QUERY = `
+  query Policies {
+    shop {
+      privacyPolicy { ${POLICY_FIELDS} }
+      refundPolicy { ${POLICY_FIELDS} }
+      shippingPolicy { ${POLICY_FIELDS} }
+      termsOfService { ${POLICY_FIELDS} }
+    }
+  }
+`;
+
+export const PAGE_QUERY = `query Page($handle: String!) { page(handle: $handle) { title handle body seo { title description } } }`;

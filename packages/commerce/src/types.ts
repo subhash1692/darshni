@@ -174,3 +174,32 @@ export interface ProductConnection {
   /** Total matching products. Null where the backend can't provide it (Shopify collections). */
   totalCount: number | null;
 }
+
+/* ---------- Content ---------- */
+
+/** A store policy (privacy, refund, shipping, terms). `body` is HTML from Shopify; sanitise before rendering. */
+export interface Policy {
+  handle: string;
+  title: string;
+  body: string;
+  isSample: boolean;
+}
+
+/** A content page (our story, contact, help). `body` is HTML from Shopify; sanitise before rendering. */
+export interface ContentPage {
+  handle: string;
+  title: string;
+  body: string;
+  seoTitle: string | null;
+  seoDescription: string | null;
+  isSample: boolean;
+}
+
+/** Shopify's standard policy handles. */
+export const POLICY_HANDLES = [
+  "privacy-policy",
+  "refund-policy",
+  "shipping-policy",
+  "terms-of-service",
+] as const;
+export type PolicyHandle = (typeof POLICY_HANDLES)[number];

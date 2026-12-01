@@ -1,6 +1,9 @@
 import type { CartApi } from "./cart.ts";
 import type {
   Collection,
+  ContentPage,
+  Policy,
+  PolicyHandle,
   Homepage,
   Menu,
   Product,
@@ -27,6 +30,9 @@ export interface CommerceProvider {
   /** Products in the same order as the handles; unknown handles are skipped. */
   getProductsByHandles(handles: string[]): Promise<Product[]>;
   getProductRecommendations(handle: string): Promise<Product[]>;
+  /** Null when the store hasn't published this policy. */
+  getPolicy(handle: PolicyHandle): Promise<Policy | null>;
+  getPage(handle: string): Promise<ContentPage | null>;
   /** Buyer-specific; never cached (ADR-0010). */
   cart: CartApi;
 }

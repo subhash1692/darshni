@@ -23,6 +23,10 @@ describe.skipIf(!enabled)("Shopify provider against the real store", () => {
     await shop.getCollections();
     await shop.getMenu("main");
     await shop.searchProducts("suit");
+    await shop.getPolicy("privacy-policy");
+    await shop.getPage("contact");
+    await shop.getPolicy("privacy-policy");
+    await shop.getPage("contact");
     if (products[0]) {
       await shop.getProduct(products[0].handle);
       await shop.getProductRecommendations(products[0].handle);

@@ -1,5 +1,6 @@
 import { fixtureCart } from "./fixtures/cart.ts";
 import { runQuery, searchScores } from "./fixtures/catalog.ts";
+import { samplePages, samplePolicies } from "./fixtures/content.ts";
 import { collectionSeeds, sampleCollections } from "./fixtures/collections.ts";
 import { sampleHomepage } from "./fixtures/homepage.ts";
 import { sampleMenus } from "./fixtures/menus.ts";
@@ -62,6 +63,14 @@ export const fixtureProvider: CommerceProvider = {
     return handles
       .map((h) => sampleProducts.find((p) => p.handle === h))
       .filter((p): p is Product => p !== undefined);
+  },
+
+  async getPolicy(handle) {
+    return samplePolicies[handle] ?? null;
+  },
+
+  async getPage(handle) {
+    return samplePages.find((p) => p.handle === handle) ?? null;
   },
 
   async getProductRecommendations(handle) {

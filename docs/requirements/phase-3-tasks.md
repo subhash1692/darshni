@@ -36,5 +36,5 @@ Delivered in four reviewable steps. Each step passes all checks before the next 
 ## Acceptance (Phase 3)
 
 - All checks pass; integration tests pass against mock.shop and the DARSHNI dev setup.
-- A test order completes end-to-end on Shopify's hosted checkout (Bogus Gateway or test mode).
+- ✅ A test order completes end-to-end on Shopify's hosted checkout — order #1001 (test, paid, ₹5,379) placed from darshni-dev.vercel.app with Bogus Gateway on 2026-12-01.
 - No credentials reach the browser bundle.
