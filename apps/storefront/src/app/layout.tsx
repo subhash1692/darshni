@@ -43,7 +43,7 @@ export const metadata: Metadata = {
 /** Used if the store has no main menu yet, so navigation is never empty. */
 const FALLBACK_MENU = [{ title: "Shop all", href: "/collections/all", items: [] }];
 
-export const viewport: Viewport = { themeColor: "#501C32" };
+export const viewport: Viewport = { themeColor: "#720B25" };
 
 const organizationJsonLd = {
   "@context": "https://schema.org",

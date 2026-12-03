@@ -2,7 +2,7 @@
 
 @theme {
   --color-*: initial;
-  --color-burgundy: #501C32;
+  --color-burgundy: #720B25;
   --color-gold: #C6A36B;
   --color-ivory: #FAF5EB;
   --color-emerald: #183C32;
@@ -14,7 +14,7 @@
   --color-surface-alt: #EFE6D6;
   --color-ink: #24211F;
   --color-ink-muted: #5E5852;
-  --color-brand: #501C32;
+  --color-brand: #720B25;
   --color-brand-contrast: #FAF5EB;
   --color-accent: #C6A36B;
   --color-line: #E3D8C5;
