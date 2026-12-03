@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { trackerCsp } from "@/lib/analytics/csp";
 
 /**
  * Strict, nonce-based Content Security Policy for the bag and account pages (ADR-0013).
@@ -16,9 +17,9 @@ export function proxy(request: NextRequest) {
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${isDev ? " 'unsafe-eval'" : ""}`,
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob: https://cdn.shopify.com",
+    `img-src 'self' data: blob: https://cdn.shopify.com ${trackerCsp.img.join(" ")}`,
     "font-src 'self'",
-    `connect-src 'self'${isDev ? " ws:" : ""}`,
+    `connect-src 'self'${isDev ? " ws:" : ""} ${trackerCsp.connect.join(" ")}`,
     "frame-ancestors 'none'",
     "base-uri 'self'",
     "form-action 'self' https://*.myshopify.com https://shop.app https://shopify.com",

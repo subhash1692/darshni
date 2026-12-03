@@ -41,9 +41,9 @@ Owner key: **[you]** needs the business owner (identity, KYC, money, accounts); 
 
 ## 4e. Analytics and consent
 
-14. **[me]** Verify current Shopify guidance for headless analytics and checkout pixels.
-15. **[you]** GA4 and Meta accounts (IDs only).
-16. **[me]** Consent banner (no tracking before consent), storefront events (product viewed, collection viewed, search, wishlist, add to bag, checkout started); purchase from authoritative order events, de-duplicated.
+14. ✅ **[me]** Verify current Shopify guidance for headless analytics and checkout pixels (ADR-0014).
+15. **[you]** GA4 and Meta accounts (IDs only). ✅ GA4 property "DARSHNI" created and linked through the Google & YouTube app (checkout hits verified). Meta: postponed until a DARSHNI Facebook Page and Business portfolio exist; then set `META_PIXEL_ID`.
+16. ✅ **[me]** Consent banner (no tracking before consent), storefront events (product viewed, collection viewed, search, wishlist, add to bag); checkout and purchase come from Shopify's apps on the checkout, so they aren't counted twice (ADR-0014). **To do:** COD test order to confirm `purchase` in GA4 Realtime.
 
 ## 4f. Security and performance
 

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
+import { Analytics } from "@/components/analytics/analytics";
 import { CartProvider } from "@/components/cart/cart-context";
 import { CartDrawer } from "@/components/cart/cart-drawer";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
@@ -80,9 +81,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <main id="main" className="flex-1">
             {children}
           </main>
-          <Footer menu={footerMenu?.items ?? []} />
+          <Footer
+            menu={footerMenu?.items ?? []}
+            cookiePreferences={Boolean(env.analytics.ga4Id || env.analytics.metaPixelId)}
+          />
           <CartDrawer />
         </CartProvider>
+        <Analytics ga4Id={env.analytics.ga4Id} metaPixelId={env.analytics.metaPixelId} />
         <JsonLd data={organizationJsonLd} />
       </body>
     </html>

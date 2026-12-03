@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { TrackItemList } from "@/components/analytics/track";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CatalogView } from "@/components/catalog/catalog-view";
 import { Badge } from "@/components/ui/badge";
@@ -57,6 +58,11 @@ export default async function CollectionPage({
         ) : null}
       </header>
       <CatalogView pathname={pathname} sp={sp} connection={connection} />
+      <TrackItemList
+        listId={collection.handle}
+        listName={collection.title}
+        products={connection.products}
+      />
     </div>
   );
 }

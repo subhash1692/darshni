@@ -1,6 +1,7 @@
 import type { Product } from "@darshni/commerce";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { TrackViewItem } from "@/components/analytics/track";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
 import { ProductCard } from "@/components/product/product-card";
@@ -127,6 +128,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[hand
       ) : null}
 
       <RecentlyViewed handle={product.handle} />
+      <TrackViewItem product={product} />
       <JsonLd data={productJsonLd(product)} />
     </>
   );

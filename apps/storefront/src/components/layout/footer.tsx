@@ -1,8 +1,16 @@
 import type { MenuItem } from "@darshni/commerce";
 import Link from "next/link";
+import { CookiePreferencesButton } from "@/components/analytics/analytics";
 import { site } from "@/lib/site";
 
-export function Footer({ menu }: { menu: MenuItem[] }) {
+export function Footer({
+  menu,
+  cookiePreferences = false,
+}: {
+  menu: MenuItem[];
+  /** Shown when trackers are configured, so visitors can change their consent. */
+  cookiePreferences?: boolean;
+}) {
   return (
     <footer className="bg-charcoal text-ivory">
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-4 md:py-20">
@@ -26,9 +34,14 @@ export function Footer({ menu }: { menu: MenuItem[] }) {
         ))}
       </div>
       <div className="border-t border-ivory/15">
-        <p className="mx-auto max-w-7xl px-6 py-5 text-xs text-ivory/85">
-          © {new Date().getFullYear()} {site.name}. All rights reserved.
-        </p>
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-6 py-5 text-xs text-ivory/85">
+          <p>
+            © {new Date().getFullYear()} {site.name}. All rights reserved.
+          </p>
+          {cookiePreferences ? (
+            <CookiePreferencesButton className="underline underline-offset-2 hover:text-ivory" />
+          ) : null}
+        </div>
       </div>
     </footer>
   );

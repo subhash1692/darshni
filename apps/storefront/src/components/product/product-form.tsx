@@ -5,6 +5,7 @@ import { Minus, Plus } from "lucide-react";
 import Link from "next/link";
 import { useActionState, useEffect, useId, useRef, useState } from "react";
 import { useCart } from "@/components/cart/cart-context";
+import { numericId, track } from "@/lib/analytics/events";
 import { addToCart } from "@/lib/cart-actions";
 import { cn } from "@/lib/cn";
 import { Price } from "./price";
@@ -46,6 +47,8 @@ export function ProductForm({
   const available = variant?.availableForSale ?? false;
   const [state, formAction, pending] = useActionState(addToCart, null);
   const { apply, open } = useCart();
+  // What was submitted, so a successful add can be reported with the right size and quantity.
+  const submitted = useRef<{ variant: ProductVariant; quantity: number } | null>(null);
 
   // Reflect each action result in the bag once; open the drawer after a successful add.
   // (Re-applying an old result later would overwrite newer bag changes.)
@@ -54,8 +57,24 @@ export function ProductForm({
     if (!state || handled.current === state) return;
     handled.current = state;
     if (state.cart) apply(state);
-    if (state.added) open();
-  }, [state, apply, open]);
+    if (state.added) {
+      open();
+      const sent = submitted.current;
+      if (sent) {
+        track({
+          name: "add_to_cart",
+          currency: sent.variant.price.currencyCode,
+          item: {
+            id: numericId(product.id),
+            name: product.title,
+            variant: sent.variant.title,
+            price: Number(sent.variant.price.amount),
+            quantity: sent.quantity,
+          },
+        });
+      }
+    }
+  }, [state, apply, open, product]);
 
   // Restore ?variant= from a shared link, once.
   useEffect(() => {
@@ -94,7 +113,13 @@ export function ProductForm({
   const errors = state?.notices.filter((n) => n.kind === "error") ?? [];
 
   return (
-    <form id={formId} action={formAction}>
+    <form
+      id={formId}
+      action={formAction}
+      onSubmit={() => {
+        submitted.current = variant ? { variant, quantity } : null;
+      }}
+    >
       <input type="hidden" name="handle" value={product.handle} />
       <div className="mt-4" aria-live="polite">
         {variant ? <Price price={variant.price} compareAt={variant.compareAtPrice} /> : null}
@@ -240,7 +265,12 @@ export function ProductForm({
             </p>
           ) : null}
         </div>
-        <WishlistButton handle={product.handle} title={product.title} variant="full" />
+        <WishlistButton
+          handle={product.handle}
+          productId={product.id}
+          title={product.title}
+          variant="full"
+        />
         {whatsappHref ? (
           <a
             href={whatsappHref}

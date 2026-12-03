@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { trackerCsp } from "./src/lib/analytics/csp";
 
 const isDev = process.env.NODE_ENV !== "production";
 
@@ -11,11 +12,11 @@ const shopifyCheckoutHosts = ["https://*.myshopify.com", "https://shop.app"].joi
  */
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} ${trackerCsp.script.join(" ")}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://cdn.shopify.com",
+  `img-src 'self' data: blob: https://cdn.shopify.com ${trackerCsp.img.join(" ")}`,
   "font-src 'self'",
-  `connect-src 'self'${isDev ? " ws:" : ""}`,
+  `connect-src 'self'${isDev ? " ws:" : ""} ${trackerCsp.connect.join(" ")}`,
   "frame-ancestors 'none'",
   "base-uri 'self'",
   `form-action 'self' ${shopifyCheckoutHosts}`,

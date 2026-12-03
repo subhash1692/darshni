@@ -34,6 +34,16 @@ const schema = z
     SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_SECRET: z.string().min(10).optional(),
     /** Encrypts session cookies. At least 32 characters; different per environment. */
     SESSION_SECRET: z.string().min(32, "must be at least 32 characters").optional(),
+    /** Google Analytics 4 measurement id. Optional: no banner or tracking when unset (ADR-0014). */
+    GA4_MEASUREMENT_ID: z
+      .string()
+      .regex(/^G-[A-Z0-9]{4,15}$/, "must look like G-XXXXXXXXXX")
+      .optional(),
+    /** Meta Pixel (dataset) id, digits only. Optional. */
+    META_PIXEL_ID: z
+      .string()
+      .regex(/^\d{10,20}$/, "must be the numeric pixel id")
+      .optional(),
     /** Signs Shopify webhooks (shown in Settings → Notifications → Webhooks). */
     SHOPIFY_WEBHOOK_SECRET: z.string().min(16).optional(),
   })
@@ -92,6 +102,8 @@ export interface AppEnv {
   /** Customer accounts (ADR-0011); null when not configured. */
   accounts: { clientId: string; clientSecret: string; sessionSecret: string } | null;
   shopifyWebhookSecret: string | null;
+  /** Public tracker ids; loaded in the browser only after cookie consent. */
+  analytics: { ga4Id: string | null; metaPixelId: string | null };
 }
 
 export function parseEnv(raw: Record<string, string | undefined>): AppEnv {
@@ -125,6 +137,7 @@ export function parseEnv(raw: Record<string, string | undefined>): AppEnv {
           }
         : null,
     shopifyWebhookSecret: env.SHOPIFY_WEBHOOK_SECRET ?? null,
+    analytics: { ga4Id: env.GA4_MEASUREMENT_ID ?? null, metaPixelId: env.META_PIXEL_ID ?? null },
   };
 }
 
@@ -142,4 +155,6 @@ export const env: AppEnv = parseEnv({
     process.env.SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_SECRET || undefined,
   SESSION_SECRET: process.env.SESSION_SECRET || undefined,
   SHOPIFY_WEBHOOK_SECRET: process.env.SHOPIFY_WEBHOOK_SECRET || undefined,
+  GA4_MEASUREMENT_ID: process.env.GA4_MEASUREMENT_ID || undefined,
+  META_PIXEL_ID: process.env.META_PIXEL_ID || undefined,
 });
