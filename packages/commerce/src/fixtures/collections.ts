@@ -96,11 +96,11 @@ export const collectionSeeds: CollectionSeed[] = [
     tag: "party-wear",
   },
   {
-    handle: "unstitched",
-    title: "Unstitched",
+    handle: "kurta-sets",
+    title: "Kurta Sets",
     description: "Sample collection description.",
     tone: "ivory",
-    tag: "unstitched",
+    tag: "kurta-sets",
   },
   {
     handle: "everyday",

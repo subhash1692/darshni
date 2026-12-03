@@ -5,7 +5,6 @@ export const ATTRIBUTE_KEYS = [
   "occasion",
   "embroidery",
   "pieces",
-  "stitching",
   "care",
   "origin",
 ] as const;

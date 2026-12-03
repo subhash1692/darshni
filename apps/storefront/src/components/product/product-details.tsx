@@ -6,7 +6,6 @@ const SPEC_LABELS: Record<string, string> = {
   embroidery: "Work",
   occasion: "Occasion",
   pieces: "Number of pieces",
-  stitching: "Stitching",
   origin: "Country of origin",
 };
 

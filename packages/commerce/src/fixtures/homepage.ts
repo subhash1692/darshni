@@ -43,9 +43,9 @@ export const sampleHomepage: Homepage = {
           image: sampleImage("Indo-Western", "rose"),
         },
         {
-          title: "Unstitched",
-          href: c("unstitched"),
-          image: sampleImage("Unstitched", "burgundy"),
+          title: "Kurta Sets",
+          href: c("kurta-sets"),
+          image: sampleImage("Kurta Sets", "burgundy"),
         },
       ],
     },

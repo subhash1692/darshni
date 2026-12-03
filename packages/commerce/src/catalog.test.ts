@@ -86,7 +86,7 @@ describe("getCollectionPage", () => {
       first: 48,
       filters: [{ variantOption: { name: "Size", value: "Free size" } }],
     });
-    expect(free.products.every((x) => x.attributes.stitching === "Unstitched")).toBe(true);
+    expect(free.products.map((x) => x.handle)).toEqual(["ivory-chanderi-kaftan-set"]);
   });
 
   it("returns facet counts that exclude the facet's own selection", async () => {

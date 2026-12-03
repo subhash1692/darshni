@@ -24,9 +24,9 @@ What the DARSHNI store needs so the headless storefront works fully. Store: `vun
 
 - [ ] **Products** with variants for size (option name `Size`) and colour (option name `Colour`), real photos and alt text.
 - [ ] **Metafield definitions** (Settings → Metafields and metaobjects → Products), namespace `custom`, type _single line text_ (or list of single line text), with **Storefront access** enabled:
-      `fabric`, `occasion`, `embroidery`, `pieces`, `stitching`, `care`, `origin`.
+      `fabric`, `occasion`, `embroidery`, `pieces`, `care`, `origin`.
 - [ ] **Collection `all`**: an automated collection with handle `all` (condition: price greater than 0). Without it, `/collections/all` still lists products but can't be filtered.
-- [ ] **Collections used by the homepage** (handles): `new-arrivals`, `trending`, `bestsellers`, `the-wedding-edit`, `festive-heritage`, `after-dark`, `lehengas`, `anarkali-suits`, `salwar-kameez`, `party-wear`, `indo-western`, `unstitched`, `everyday`. Missing ones are simply hidden.
+- [ ] **Collections used by the homepage** (handles): `new-arrivals`, `trending`, `bestsellers`, `the-wedding-edit`, `festive-heritage`, `after-dark`, `lehengas`, `anarkali-suits`, `salwar-kameez`, `party-wear`, `indo-western`, `kurta-sets`, `everyday`. Missing ones are simply hidden.
 
 ## Filters
 

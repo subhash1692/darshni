@@ -27,6 +27,9 @@ Owner key: **[you]** needs the business owner (identity, KYC, money, accounts); 
 
 9. **[you]** GSTIN, legal business name and registered address.
 10. **[me]** Research and recommend a GST-invoice app; **[you]** install; **[me]** HSN codes on products, verify a sample invoice.
+    - Done 2026-12-03: store/business details match the GST certificate; prices include GST; GST on shipping on; country of origin India on all Ladies Suit sizes.
+    - Confirmed from the 56th GST Council release (Sept 2025): apparel of chapters 61/62 at sale value ≤ ₹2,500 per piece is 5%; the > ₹2,500 entry is in the rate-change table (reported 18%; rate column not extractable) — **CA to confirm**, plus whether a multi-piece set is one "piece". All DARSHNI suits are ready-to-wear (stitched), so fabric chapters 50–55 don't apply.
+    - HSN: Shopify needs 6+ digits. Salwar-kameez-type ensembles are 6204.2x by fabric (620422 cotton, 620423 synthetic, 620429 other). Ladies Suit is cotton → HSN 620422 set on all sizes (2026-12-03). Each new product needs a fabric to get its code.
 
 ## 4d. Policies and content pages
 
