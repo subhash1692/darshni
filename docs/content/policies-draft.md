@@ -41,7 +41,8 @@ Email **[CONFIRM contact email]** or WhatsApp **[CONFIRM number]** with your ord
 
 - We ship **within India only**.
 - **Free shipping** on orders of **₹2,999 and above**. Orders below ₹2,999: **₹99**.
-- Orders are dispatched within **1–2 business days**. Delivery usually takes **3–7 business days** depending on your PIN code; remote areas may take longer.
+- Orders are dispatched within **1–2 business days** through our courier partners (via Shiprocket).
+- After dispatch, delivery usually takes **2–4 business days** in Delhi NCR and metro cities and **up to 7 business days** elsewhere in India. The North East, Jammu & Kashmir, Ladakh, Andaman & Nicobar and Lakshadweep may take **up to 10 business days**. _(Updated 2026-12-03 to match Shiprocket zones.)_
 - **Cash on Delivery** is available on eligible PIN codes.
 - You'll receive tracking details by email once your order ships.
 - Prices include GST. Shipping charges are shown at checkout before you pay.
@@ -77,5 +78,5 @@ Use Shopify's generated terms as the base, plus:
 
 ## Store settings to match (after approval)
 
-- ✅ Shipping rates set 2026-12-03: "Standard" ₹99 up to ₹2,998.99; "Free shipping" from ₹2,999 (3–7 business days).
+- ✅ Shipping set 2026-12-03 (India market): "Standard" ₹99, free from ₹2,999. Fulfilment via Shiprocket (pickup: Darshni Warehouse, Noida 201318).
 - COD: manual payment method in Shopify (owner action).
