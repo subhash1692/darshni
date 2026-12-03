@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import type { MenuItem } from "@darshni/commerce";
 import { ChevronDown, Menu, X } from "lucide-react";
 import Link from "next/link";
@@ -31,7 +32,14 @@ export function MobileMenu({ menu }: { menu: MenuItem[] }) {
         }}
       >
         <div className="flex h-16 items-center justify-between border-b border-line px-4">
-          <span className="font-serif text-xl tracking-[0.3em] text-brand">DARSHNI</span>
+          <Image
+            src="/brand/darshni-wordmark.svg"
+            alt="DARSHNI"
+            width={125}
+            height={26}
+            unoptimized
+            className="h-6 w-auto"
+          />
           <button
             type="button"
             className="inline-flex size-11 items-center justify-center"

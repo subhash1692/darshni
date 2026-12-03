@@ -4,7 +4,7 @@
  */
 
 export const palette = {
-  burgundy: "#501C32",
+  burgundy: "#720B25", // wine, from the logo (docs/brand)
   gold: "#C6A36B",
   ivory: "#FAF5EB",
   emerald: "#183C32",
