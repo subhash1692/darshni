@@ -4,10 +4,12 @@ import { ProductCard } from "@/components/product/product-card";
 export function ProductGrid({ products }: { products: Product[] }) {
   return (
     <ul className="grid grid-cols-2 gap-x-3 gap-y-10 md:grid-cols-3 md:gap-x-6">
-      {products.map((product) => (
+      {products.map((product, i) => (
         <li key={product.id}>
           <ProductCard
             product={product}
+            // First row (2 on mobile, 3 on larger screens) is above the fold.
+            priority={i === 0 ? "lcp" : i < 3 ? "eager" : undefined}
             sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
             headingLevel="h2"
           />

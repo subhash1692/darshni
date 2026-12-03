@@ -6,17 +6,25 @@ import Image from "next/image";
 import { useState } from "react";
 import { cn } from "@/lib/cn";
 
-/** next/image with a graceful fallback when the image fails to load. Fills its positioned parent. */
+/**
+ * next/image with a graceful fallback when the image fails to load. Fills its positioned parent.
+ * `priority`: "lcp" for the one image likely to be the Largest Contentful Paint (loads at once,
+ * fetched first); "eager" for other above-the-fold images. Next 16 recommends these over
+ * `preload` when several images could be the LCP depending on the viewport.
+ */
 export function ProductImage({
   image,
   sizes,
   className,
-  preload = false,
+  priority,
+  decorative = false,
 }: {
   image: ImageData | undefined;
   sizes: string;
   className?: string | undefined;
-  preload?: boolean;
+  priority?: "lcp" | "eager" | undefined;
+  /** Empty alt when the same text is already next to the image (e.g. a card's title). */
+  decorative?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
 
@@ -36,10 +44,11 @@ export function ProductImage({
   return (
     <Image
       src={image.url}
-      alt={image.altText}
+      alt={decorative ? "" : image.altText}
       fill
       sizes={sizes}
-      preload={preload}
+      {...(priority ? { loading: "eager" as const } : {})}
+      {...(priority === "lcp" ? { fetchPriority: "high" as const } : {})}
       onError={() => setFailed(true)}
       className={cn("object-cover", className)}
     />

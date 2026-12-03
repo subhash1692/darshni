@@ -49,6 +49,10 @@ Owner key: **[you]** needs the business owner (identity, KYC, money, accounts); 
 
 17. ✅ (partly) **[me]** Nonce-based CSP on bag/account, sanitised rich text, redirect hardening (ADR-0013); rate limiting deferred to Vercel Firewall at launch. Original item: (remove `'unsafe-inline'` scripts), rate limiting on cart and auth routes, security review of the whole app, dependency audit in CI (exists).
 18. **[me]** Lighthouse on mobile (LCP ≤ 2.5 s, CLS ≤ 0.1, INP ≤ 200 ms) with real product images; fix regressions.
+    - 2026-12-03, Lighthouse 12 mobile (simulated), home / collection / product: Performance 82–92, Accessibility 100, Best Practices 100 (DEV only loses points to the Vercel preview toolbar), CLS 0, TBT 110–290 ms. SEO 69 only because DEV is deliberately noindex.
+    - Fixed: the consent banner was the LCP element on the home page (it renders after hydration) — shortened; product hero image and first collection row now `loading="eager"` + `fetchPriority="high"`; redundant alt text on product cards; fallback meta description for collections.
+    - Simulated LCP is still 2.9–3.8 s although observed LCP equals FCP (~0.3 s unthrottled): it is dominated by ~185 KiB (compressed) of framework JavaScript on a throttled CPU. Judge the LCP target on field data (Core Web Vitals from real visitors) after launch.
+    - Launch item: Vercel functions run in `iad1` (US East) while visitors are in India; cached pages are served from the Mumbai edge, but uncached and dynamic pages (bag, account, filtered collections) go to the US. Switch the function region to `bom1` (Mumbai).
 
 ## 4g. Production launch
 

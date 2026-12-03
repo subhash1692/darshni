@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { parseCatalogParams } from "@/lib/catalog-params";
 import { commerce } from "@/lib/commerce";
 import { robots } from "@/lib/seo";
+import { site } from "@/lib/site";
 
 export async function generateMetadata({
   params,
@@ -18,7 +19,9 @@ export async function generateMetadata({
   const { isRefined } = parseCatalogParams(await searchParams);
   return {
     title: collection.title,
-    description: collection.description || undefined,
+    // Shopify collections often have no description; never ship a page without one.
+    description:
+      collection.description || `Shop ${collection.title} at ${site.name}. ${site.description}`,
     // Filtered, sorted and paged views point to the clean URL (ADR-0007).
     alternates: { canonical: `/collections/${collection.handle}` },
     robots: robots(!isRefined),

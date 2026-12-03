@@ -57,7 +57,7 @@ export function ProductGallery({ images, title }: { images: ImageData[]; title: 
               <ProductImage
                 image={image}
                 sizes="(min-width: 1024px) 55vw, 100vw"
-                preload={i === 0}
+                priority={i === 0 ? "lcp" : undefined}
               />
             </button>
           </li>

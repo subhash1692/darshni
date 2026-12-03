@@ -9,10 +9,13 @@ export function ProductCard({
   product,
   sizes,
   headingLevel = "h3",
+  priority,
 }: {
   product: Product;
   sizes: string;
   headingLevel?: "h2" | "h3";
+  /** For cards in the first row of a page (see ProductImage). */
+  priority?: "lcp" | "eager" | undefined;
 }) {
   const onSale = isOnSale(product.priceRange.min, product.compareAtPrice);
   const isNew = product.tags.includes("new-arrival");
@@ -25,6 +28,9 @@ export function ProductCard({
           <ProductImage
             image={product.images[0]}
             sizes={sizes}
+            priority={priority}
+            // The title is right below, inside the same link: the image needs no alt of its own.
+            decorative
             className="transition-transform duration-(--duration-slow) ease-brand group-hover:scale-[1.03] motion-reduce:transition-none"
           />
           <div className="absolute top-2 left-2 flex flex-col items-start gap-1">
