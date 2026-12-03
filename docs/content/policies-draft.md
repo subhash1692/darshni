@@ -15,16 +15,19 @@ Open items marked **[CONFIRM]**.
 We want you to love what you wear. If something isn't right, here's how we help.
 
 **Exchanges (size or style)**
+
 - Request an exchange within **7 days of delivery**.
 - Items must be **unworn, unwashed and unaltered**, with **all original tags** and packaging.
 - Your **first exchange per order is free**: we arrange a pickup and send the replacement once the returned item passes a quality check. If the replacement size is unavailable, we issue store credit.
 
 **Refunds**
+
 - Refunds are offered when an item arrives **damaged, defective or different from what you ordered**.
 - Report it within **48 hours of delivery** with photos and, if possible, an **unboxing video**.
 - After the item is picked up and checked, we refund to your **original payment method within 5–7 business days**. For Cash on Delivery orders, we refund by bank transfer (UPI or account details requested by email).
 
 **Not eligible for return or exchange**
+
 - Items bought on **sale** or with a discount of 30% or more
 - Items that have been **altered, worn, washed or damaged** after delivery
 - **Custom or made-to-measure** orders
@@ -48,6 +51,7 @@ Email **[CONFIRM contact email]** or WhatsApp **[CONFIRM number]** with your ord
 ## Privacy Policy
 
 Use Shopify's generated privacy policy as the base (already published), plus:
+
 - **Grievance Officer** (as required for e-commerce in India): **[CONFIRM name]**, **[CONFIRM email]**, responding within 48 hours and resolving within one month.
 - A line that personal data is processed in line with India's **Digital Personal Data Protection Act, 2023**, and that customers can request access, correction or deletion by email.
 
@@ -56,6 +60,7 @@ Use Shopify's generated privacy policy as the base (already published), plus:
 ## Terms of Service
 
 Use Shopify's generated terms as the base, plus:
+
 - **Seller details:** trade name, proprietor's legal name, GSTIN and **[CONFIRM address shown publicly]**, filled in from Shopify settings when publishing.
 - **Pricing:** prices in INR, inclusive of GST; we may correct obvious pricing errors and cancel affected orders with a full refund.
 - **Governing law:** laws of India; courts at **Gautam Buddh Nagar (Noida), Uttar Pradesh**.
