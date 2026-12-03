@@ -127,7 +127,7 @@ describe("ProductForm", () => {
 
   it("hides the size guide for single-size products", async () => {
     render(
-      <ProductForm product={await product("ivory-unstitched-suit-fabric")} whatsappNumber={null} />,
+      <ProductForm product={await product("ivory-chanderi-kaftan-set")} whatsappNumber={null} />,
     );
     expect(screen.queryByRole("button", { name: "Size guide" })).not.toBeInTheDocument();
     expect(screen.getByText("Free size")).toBeInTheDocument();

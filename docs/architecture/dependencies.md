@@ -4,14 +4,15 @@ Versions are pinned exactly in each `package.json`; `pnpm-lock.yaml` locks the t
 
 ## Runtime (apps/storefront)
 
-| Package                  | Version      | Why                                                                                                                    |
-| ------------------------ | ------------ | ---------------------------------------------------------------------------------------------------------------------- |
-| `next`                   | 16.4.6       | App Router, Server Components, image optimisation, metadata API. Mandated.                                             |
-| `react`, `react-dom`     | 19.3.1       | Required by Next.js.                                                                                                   |
-| `zod`                    | 4.6.7        | Environment validation (fail fast). Forms later.                                                                       |
-| `lucide-react`           | 1.84.0       | Icons, tree-shaken per icon. Mandated.                                                                                 |
-| `clsx`, `tailwind-merge` | 2.1.1, 3.7.1 | Safe class composition (shadcn/ui pattern). 3.7.2 skipped: released < 1 day ago, blocked by pnpm's release-age policy. |
-| `server-only`            | 0.0.1        | Build error if server code (credentials) is imported into the browser bundle.                                          |
+| Package                  | Version      | Why                                                                                                                            |
+| ------------------------ | ------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| `next`                   | 16.4.6       | App Router, Server Components, image optimisation, metadata API. Mandated.                                                     |
+| `react`, `react-dom`     | 19.3.1       | Required by Next.js.                                                                                                           |
+| `zod`                    | 4.6.7        | Environment validation (fail fast). Forms later.                                                                               |
+| `lucide-react`           | 1.84.0       | Icons, tree-shaken per icon. Mandated.                                                                                         |
+| `clsx`, `tailwind-merge` | 2.1.1, 3.7.1 | Safe class composition (shadcn/ui pattern). 3.7.2 skipped: released < 1 day ago, blocked by pnpm's release-age policy.         |
+| `sanitize-html`          | 2.18.2       | Cleans Shopify policy/page HTML before rendering (no script, event handlers or unsafe links). Server-only. Phase 4 (ADR-0013). |
+| `server-only`            | 0.0.1        | Build error if server code (credentials) is imported into the browser bundle.                                                  |
 
 ## Fonts
 

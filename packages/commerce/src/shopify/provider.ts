@@ -25,6 +25,8 @@ import {
   COLLECTION_QUERY,
   COLLECTIONS_QUERY,
   MENU_QUERY,
+  PAGE_QUERY,
+  POLICIES_QUERY,
   PRODUCT_QUERY,
   productsByHandlesQuery,
   RECOMMENDATIONS_QUERY,
@@ -207,6 +209,44 @@ export function createShopifyProvider(
         const p = data[`p${i}`];
         return p ? [mapProduct(p)] : [];
       });
+    },
+
+    async getPolicy(handle) {
+      type RawPolicy = { title: string; handle: string; body: string } | null;
+      const data = await shopify<{
+        shop: {
+          privacyPolicy: RawPolicy;
+          refundPolicy: RawPolicy;
+          shippingPolicy: RawPolicy;
+          termsOfService: RawPolicy;
+        };
+      }>(POLICIES_QUERY, {}, { tags: ["content"] });
+      const policy = Object.values(data.shop).find((p) => p?.handle === handle);
+      return policy
+        ? { handle: policy.handle, title: policy.title, body: policy.body, isSample: false }
+        : null;
+    },
+
+    async getPage(handle) {
+      const data = await shopify<{
+        page: {
+          title: string;
+          handle: string;
+          body: string;
+          seo: { title: string | null; description: string | null } | null;
+        } | null;
+      }>(PAGE_QUERY, { handle }, { tags: ["content"] });
+      const p = data.page;
+      return p
+        ? {
+            handle: p.handle,
+            title: p.title,
+            body: p.body,
+            seoTitle: p.seo?.title ?? null,
+            seoDescription: p.seo?.description ?? null,
+            isSample: false,
+          }
+        : null;
     },
 
     async getProductRecommendations(handle) {

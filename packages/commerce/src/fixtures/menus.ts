@@ -19,7 +19,7 @@ export const sampleMenus: Menu[] = [
               { title: "Anarkali Suits", href: c("anarkali-suits"), items: [] },
               { title: "Lehengas", href: c("lehengas"), items: [] },
               { title: "Indo-Western", href: c("indo-western"), items: [] },
-              { title: "Unstitched", href: c("unstitched"), items: [] },
+              { title: "Kurta Sets", href: c("kurta-sets"), items: [] },
             ],
           },
           {

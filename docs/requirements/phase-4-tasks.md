@@ -1,0 +1,64 @@
+# Phase 4 — Business readiness (ID-4)
+
+Goal: everything needed to take real orders in India, then launch on production.
+Owner key: **[you]** needs the business owner (identity, KYC, money, accounts); **[me]** is code or configuration I do.
+
+## Facts checked (2026-12-01)
+
+- Razorpay has an official Shopify payment app ("Cards, UPI, NB, Wallets by Razorpay"): UPI, cards, wallets, netbanking. Installed from Settings → Payments; "only Razorpay account owners can connect". Fee on razorpay.com/pricing: 2 % per successful payment + 18 % GST on the fee; no setup fee. Not documented for headless storefronts — payment happens on Shopify's hosted checkout, so it should work; **verify with a live test**.
+- Shiprocket has a Shopify app (order sync, labels, tracking, COD). Its public pincode-serviceability API could not be confirmed from the docs — **verify before building a PIN-code check**.
+- GST invoicing on Shopify and headless analytics/pixels: **not yet confirmed** from official pages — verify in 4c and 4e.
+
+## 4a. Payments
+
+1. **[you]** Razorpay account + KYC (PAN, bank account, business details), website review.
+2. **[you]** Install the Razorpay app in Shopify → Settings → Payments.
+3. **[me]** Live ₹1 test order through Razorpay from the DEV site; then refund it.
+4. **[you/me]** Cash on Delivery as a manual payment method (decide: on/off, any COD fee, order value limits).
+5. **[you]** Deactivate Bogus Gateway; cancel test order #1001.
+
+## 4b. Shipping
+
+6. **[you]** Shipping rates and names (English), free-shipping threshold if any.
+7. **[you]** Shiprocket account; install its Shopify app.
+8. **[me]** Verify Shiprocket's serviceability API; if usable, add a PIN-code delivery check on product pages (no invented delivery dates).
+
+## 4c. GST invoicing
+
+9. **[you]** GSTIN, legal business name and registered address.
+10. **[me]** Research and recommend a GST-invoice app; **[you]** install; **[me]** HSN codes on products, verify a sample invoice.
+    - Done 2026-12-03: store/business details match the GST certificate; prices include GST; GST on shipping on; country of origin India on all Ladies Suit sizes.
+    - Confirmed from the 56th GST Council release (Sept 2025): apparel of chapters 61/62 at sale value ≤ ₹2,500 per piece is 5%; the > ₹2,500 entry is in the rate-change table (reported 18%; rate column not extractable) — **CA to confirm**, plus whether a multi-piece set is one "piece". All DARSHNI suits are ready-to-wear (stitched), so fabric chapters 50–55 don't apply.
+    - HSN: Shopify needs 6+ digits. Salwar-kameez-type ensembles are 6204.2x by fabric (620422 cotton, 620423 synthetic, 620429 other). Ladies Suit is cotton → HSN 620422 set on all sizes (2026-12-03). Each new product needs a fabric to get its code.
+
+## 4d. Policies and content pages
+
+11. **[me]** Draft shipping, returns & exchanges, privacy and terms pages from your decisions (marked as drafts for your review; not legal advice).
+12. ✅ **[me]** Storefront routes `/policies/*` and `/pages/*` rendering Shopify policies/pages (fixes the dead footer and "Contact" links).
+13. **[you]** Approve the text; **[me]** publish in Shopify.
+
+## 4e. Analytics and consent
+
+14. **[me]** Verify current Shopify guidance for headless analytics and checkout pixels.
+15. **[you]** GA4 and Meta accounts (IDs only).
+16. **[me]** Consent banner (no tracking before consent), storefront events (product viewed, collection viewed, search, wishlist, add to bag, checkout started); purchase from authoritative order events, de-duplicated.
+
+## 4f. Security and performance
+
+17. ✅ (partly) **[me]** Nonce-based CSP on bag/account, sanitised rich text, redirect hardening (ADR-0013); rate limiting deferred to Vercel Firewall at launch. Original item: (remove `'unsafe-inline'` scripts), rate limiting on cart and auth routes, security review of the whole app, dependency audit in CI (exists).
+18. **[me]** Lighthouse on mobile (LCP ≤ 2.5 s, CLS ≤ 0.1, INP ≤ 200 ms) with real product images; fix regressions.
+
+## 4g. Production launch
+
+19. **[you]** Domain name; approve Vercel Pro (≈ US$20/month — required for commercial use).
+20. **[me]** Production env in Vercel, domain + DNS instructions, Shopify login URLs and webhooks for production, enable `main` deploys, indexing on.
+21. **[you/me]** Remove the Shopify store password and redirect the theme storefront to the new site (no duplicate indexing).
+22. **[me]** Production smoke test (real ₹1 order, refunded), rollback check, PR `DEV → main`.
+
+## Acceptance
+
+- A real order paid by UPI and by card, and a COD order, complete and appear correctly in Shopify; refunds work.
+- GST invoice generated for a test order.
+- Policies published and linked; no dead links.
+- All checks pass; no axe violations; Lighthouse budgets met on mobile.
+- Production live on the custom domain, indexable, with webhooks and accounts working.

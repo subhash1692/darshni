@@ -207,6 +207,18 @@ export async function cartFormAction(form: FormData): Promise<void> {
   await setFlashNotices(state.notices);
 }
 
+/** Shopify returns the checkout URL; only ever follow https or a same-site path. */
+function safeCheckoutUrl(url: string): string {
+  if (url.startsWith("/") && !url.startsWith("//")) return url;
+  try {
+    if (new URL(url).protocol === "https:") return url;
+  } catch {
+    // fall through
+  }
+  console.error("[security] refused a non-https checkout URL");
+  return "/cart";
+}
+
 async function goToCheckout(): Promise<never> {
   const cartId = await getCartId();
   // Always re-read the cart so the checkout URL is fresh and stock is re-checked.
@@ -233,7 +245,7 @@ async function goToCheckout(): Promise<never> {
     ]);
     redirect("/cart");
   }
-  redirect(cart.checkoutUrl);
+  redirect(safeCheckoutUrl(cart.checkoutUrl));
 }
 
 export async function checkout(): Promise<void> {

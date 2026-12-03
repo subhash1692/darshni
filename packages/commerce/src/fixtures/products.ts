@@ -17,6 +17,7 @@ interface Seed {
   unsized?: boolean;
 }
 
+/** All DARSHNI pieces are ready-to-wear; "Free size" covers relaxed fits such as kaftans. */
 const DELICATE = ["Silk", "Velvet", "Tissue", "Organza", "Banarasi", "Raw silk"];
 
 function build(seed: Seed, index: number): Product {
@@ -147,13 +148,18 @@ const seeds: Seed[] = [
     attributes: { fabric: "Crepe", occasion: "Party", embroidery: "Cutdana", pieces: "2" },
   },
   {
-    handle: "ivory-unstitched-suit-fabric",
-    title: "Ivory Unstitched Suit Fabric",
+    handle: "ivory-chanderi-kaftan-set",
+    title: "Ivory Chanderi Kaftan Set",
     tone: "ivory",
     colour: "Ivory",
     price: 2790,
-    tags: ["unstitched", "everyday"],
-    attributes: { fabric: "Chanderi", occasion: "Everyday", stitching: "Unstitched", pieces: "3" },
+    tags: ["kurta-sets", "everyday"],
+    attributes: {
+      fabric: "Chanderi",
+      occasion: "Everyday",
+      embroidery: "Thread work",
+      pieces: "2",
+    },
     unsized: true,
   },
   {
@@ -219,19 +225,18 @@ const seeds: Seed[] = [
     attributes: { fabric: "Georgette", occasion: "Party", embroidery: "Sequin", pieces: "1" },
   },
   {
-    handle: "emerald-unstitched-banarasi-suit",
-    title: "Emerald Unstitched Banarasi Suit",
+    handle: "emerald-banarasi-kurta-set",
+    title: "Emerald Banarasi Kurta Set",
     tone: "emerald",
     colour: "Emerald",
     price: 5490,
-    tags: ["unstitched", "festive"],
+    tags: ["kurta-sets", "festive"],
     attributes: {
       fabric: "Banarasi silk",
       occasion: "Festive",
-      stitching: "Unstitched",
+      embroidery: "Woven zari",
       pieces: "3",
     },
-    unsized: true,
   },
 ];
 

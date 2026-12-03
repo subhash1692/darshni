@@ -20,6 +20,7 @@ const csp = [
   "base-uri 'self'",
   `form-action 'self' ${shopifyCheckoutHosts}`,
   "object-src 'none'",
+  "upgrade-insecure-requests",
 ].join("; ");
 
 /**
@@ -36,8 +37,9 @@ const publicHost = (() => {
   }
 })();
 
+const cspHeader = { key: "Content-Security-Policy", value: csp };
+
 const securityHeaders = [
-  { key: "Content-Security-Policy", value: csp },
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
@@ -59,7 +61,11 @@ const nextConfig: NextConfig = {
     remotePatterns: [{ protocol: "https", hostname: "cdn.shopify.com" }],
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // Bag and account pages get a stricter, nonce-based CSP from src/proxy.ts (ADR-0013).
+      { source: "/((?!cart|account).*)", headers: [cspHeader] },
+    ];
   },
 };
 

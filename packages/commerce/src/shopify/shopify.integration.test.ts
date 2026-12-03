@@ -86,6 +86,19 @@ describe("Shopify provider against mock.shop", () => {
     expect(byHandle.map((p) => p.handle)).toEqual([product.handle]);
   });
 
+  it("loads policies and pages", async () => {
+    const privacy = await shop.getPolicy("privacy-policy");
+    expect(privacy?.body).toContain("<");
+    expect(await shop.getPage("definitely-not-a-page")).toBeNull();
+  });
+
+  it("loads policies and returns null for unknown pages", async () => {
+    const privacy = await shop.getPolicy("privacy-policy");
+    expect(privacy?.title).toMatch(/privacy/i);
+    expect(privacy?.body.length).toBeGreaterThan(0);
+    expect(await shop.getPage("definitely-not-a-page")).toBeNull();
+  });
+
   it("maps the main menu to relative links", async () => {
     const menu = await shop.getMenu("main");
     expect(menu?.items.length).toBeGreaterThan(0);

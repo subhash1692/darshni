@@ -101,3 +101,22 @@ describe("fixtureProvider", () => {
     }
   });
 });
+
+describe("fixture content", () => {
+  it("serves all four sample policies and the footer pages, labelled as sample", async () => {
+    for (const h of [
+      "privacy-policy",
+      "refund-policy",
+      "shipping-policy",
+      "terms-of-service",
+    ] as const) {
+      const policy = await fixtureProvider.getPolicy(h);
+      expect(policy?.isSample).toBe(true);
+      expect(policy?.body).toContain("Sample");
+    }
+    for (const h of ["our-story", "contact", "size-guide", "help"]) {
+      expect((await fixtureProvider.getPage(h))?.isSample).toBe(true);
+    }
+    expect(await fixtureProvider.getPage("nope")).toBeNull();
+  });
+});
