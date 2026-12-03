@@ -11,6 +11,7 @@ describe("parseEnv", () => {
       shopify: null,
       accounts: null,
       shopifyWebhookSecret: null,
+      analytics: { ga4Id: null, metaPixelId: null },
     });
   });
 
@@ -73,5 +74,14 @@ describe("parseEnv", () => {
     const base = { VERCEL_ENV: "production", NEXT_PUBLIC_SITE_URL: "https://darshni.example" };
     expect(parseEnv({ ...base, NEXT_PUBLIC_ALLOW_INDEXING: "true" }).allowIndexing).toBe(true);
     expect(parseEnv(base).allowIndexing).toBe(false);
+  });
+
+  it("validates optional analytics ids", () => {
+    expect(parseEnv({}).analytics).toEqual({ ga4Id: null, metaPixelId: null });
+    expect(
+      parseEnv({ GA4_MEASUREMENT_ID: "G-6GT4RZE8MJ", META_PIXEL_ID: "1234567890123" }).analytics,
+    ).toEqual({ ga4Id: "G-6GT4RZE8MJ", metaPixelId: "1234567890123" });
+    expect(() => parseEnv({ GA4_MEASUREMENT_ID: "UA-1234-1" })).toThrow(/GA4_MEASUREMENT_ID/);
+    expect(() => parseEnv({ META_PIXEL_ID: "abc" })).toThrow(/META_PIXEL_ID/);
   });
 });

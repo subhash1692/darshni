@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { TrackItemList, TrackSearch } from "@/components/analytics/track";
 import { CatalogView } from "@/components/catalog/catalog-view";
 import { parseCatalogParams } from "@/lib/catalog-params";
 import { commerce } from "@/lib/commerce";
@@ -50,7 +51,11 @@ export default async function SearchPage({ searchParams }: PageProps<"/search">)
       </form>
 
       {connection ? (
-        <CatalogView pathname="/search" sp={sp} connection={connection} isSearch />
+        <>
+          <CatalogView pathname="/search" sp={sp} connection={connection} isSearch />
+          <TrackSearch term={q} resultCount={connection.totalCount ?? connection.products.length} />
+          <TrackItemList listId="search" listName="Search results" products={connection.products} />
+        </>
       ) : (
         <section aria-labelledby="suggestions">
           <h2 id="suggestions" className="text-xs tracking-[0.18em] text-ink-muted uppercase">

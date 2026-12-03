@@ -29,6 +29,8 @@ Owner key: **[you]** needs the business owner (identity, KYC, money, accounts); 
 10. **[me]** Research and recommend a GST-invoice app; **[you]** install; **[me]** HSN codes on products, verify a sample invoice.
     - Done 2026-12-03: store/business details match the GST certificate; prices include GST; GST on shipping on; country of origin India on all Ladies Suit sizes.
     - Confirmed from the 56th GST Council release (Sept 2025): apparel of chapters 61/62 at sale value ≤ ₹2,500 per piece is 5%; the > ₹2,500 entry is in the rate-change table (reported 18%; rate column not extractable) — **CA to confirm**, plus whether a multi-piece set is one "piece". All DARSHNI suits are ready-to-wear (stitched), so fabric chapters 50–55 don't apply.
+    - Done 2026-12-03: checkout GST. Settings → Taxes and duties → India: 5% federal rate, and every state row "0% IGST, **added to** 5% federal tax" ("instead of" made GST zero). Verified at checkout for 8 states: ₹238.10 included in ₹5,000. Shopify titles the tax line "CGST" even for inter-state orders; the invoice app shows the correct IGST or CGST+SGST split.
+    - Done 2026-12-03: GST invoice app **WebPlanex: GST Invoice India** (Startup plan, 100 orders/month; Built for Shopify, GSTR-1/HSN reports, e-invoice if ever required). Configured: store and GST details from the GST certificate, Ladies Suit 5% / HSN 620422, invoice prefix `DE/26-27/`, credit notes `CN/26-27/`, terms line, shop domain darshnistore.com, GST included in product and shipping prices, GST by store address. Sample invoice for test order #1002 verified (IGST 5% ₹238.10, place of supply Maharashtra). Settings live in the app, not in this repo. Price-based slab option left off until the CA confirms the > ₹2,500 rate; change checkout and app together.
     - HSN: Shopify needs 6+ digits. Salwar-kameez-type ensembles are 6204.2x by fabric (620422 cotton, 620423 synthetic, 620429 other). Ladies Suit is cotton → HSN 620422 set on all sizes (2026-12-03). Each new product needs a fabric to get its code.
 
 ## 4d. Policies and content pages
@@ -39,9 +41,9 @@ Owner key: **[you]** needs the business owner (identity, KYC, money, accounts); 
 
 ## 4e. Analytics and consent
 
-14. **[me]** Verify current Shopify guidance for headless analytics and checkout pixels.
-15. **[you]** GA4 and Meta accounts (IDs only).
-16. **[me]** Consent banner (no tracking before consent), storefront events (product viewed, collection viewed, search, wishlist, add to bag, checkout started); purchase from authoritative order events, de-duplicated.
+14. ✅ **[me]** Verify current Shopify guidance for headless analytics and checkout pixels (ADR-0014).
+15. **[you]** GA4 and Meta accounts (IDs only). ✅ GA4 property "DARSHNI" created and linked through the Google & YouTube app (checkout hits verified). Meta: postponed until a DARSHNI Facebook Page and Business portfolio exist; then set `META_PIXEL_ID`.
+16. ✅ **[me]** Consent banner (no tracking before consent), storefront events (product viewed, collection viewed, search, wishlist, add to bag); checkout and purchase come from Shopify's apps on the checkout, so they aren't counted twice (ADR-0014). **To do:** COD test order to confirm `purchase` in GA4 Realtime.
 
 ## 4f. Security and performance
 

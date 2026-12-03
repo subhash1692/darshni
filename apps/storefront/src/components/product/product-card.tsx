@@ -38,6 +38,7 @@ export function ProductCard({
       </Link>
       <WishlistButton
         handle={product.handle}
+        productId={product.id}
         title={product.title}
         className="absolute top-1 right-1"
       />
