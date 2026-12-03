@@ -1,0 +1,34 @@
+/* GENERATED from src/tokens.ts — do not edit by hand. Run: pnpm --filter @darshni/design-tokens build:css */
+
+@theme {
+  --color-*: initial;
+  --color-burgundy: #501C32;
+  --color-gold: #C6A36B;
+  --color-ivory: #FAF5EB;
+  --color-emerald: #183C32;
+  --color-charcoal: #24211F;
+  --color-stone: #5E5852;
+  --color-sand: #EFE6D6;
+  --color-white: #FFFFFF;
+  --color-surface: #FAF5EB;
+  --color-surface-alt: #EFE6D6;
+  --color-ink: #24211F;
+  --color-ink-muted: #5E5852;
+  --color-brand: #501C32;
+  --color-brand-contrast: #FAF5EB;
+  --color-accent: #C6A36B;
+  --color-line: #E3D8C5;
+  --radius-none: 0;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-full: 9999px;
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 400ms;
+  --ease-brand: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@theme inline {
+  --font-serif: var(--font-display), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-body), "DM Sans", system-ui, sans-serif;
+}
