@@ -18,5 +18,6 @@ The brief asks for a Content Security Policy and protection against XSS. Phase 4
 ## Consequences
 
 - Verified by e2e: the bag works under the strict policy with zero CSP violations; footer/content pages render sanitised HTML.
+- **Update 2026-12-03 (launch):** Vercel Firewall rate-limit rules, fixed 60 s window per IP, response 429: sign-in routes (`/account/login|authorize|refresh`) 60, `/api/cart` and `/api/products` 600, all POSTs except `/api/webhooks` 300. Limits are generous because Indian mobile networks share IP addresses; the JA4 device key is Enterprise-only. Verified: request 61 to `/account/login` got 429 while other pages kept working. Rules live in Vercel (Firewall), not in this repo.
 - **Rate limiting** of custom endpoints (`/api/products`, cart actions, sign-in routes) is not implemented in the app: serverless instances don't share memory, and adding a store (e.g. Redis) is a new paid service. Shopify throttles per buyer IP; at launch, add Vercel Firewall rate-limit rules for these paths (availability per plan to be verified then).
 - If a strict CSP is later required site-wide, it means giving up static pages and CDN caching; revisit with measured performance data.
