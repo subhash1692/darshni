@@ -60,14 +60,13 @@ export function ConsentBanner() {
           <h2 id={headingId} className="font-medium">
             Cookies on DARSHNI
           </h2>
+          {/* Kept short on purpose: a long notice becomes the page's largest element and
+              delays Largest Contentful Paint, since the banner appears after hydration. */}
           <p className="mt-1 text-ink-muted">
-            With your permission we use analytics and advertising cookies (Google Analytics, Meta)
-            to understand how our store is used and to show you relevant ads. Essential cookies for
-            your bag and account are always on. See our{" "}
+            May we use Google and Meta cookies for analytics and ads?{" "}
             <Link href="/policies/privacy-policy" className="underline underline-offset-2">
-              privacy policy
+              Privacy policy
             </Link>
-            .
           </p>
         </div>
         <div className="flex shrink-0 gap-3">
