@@ -51,6 +51,7 @@ const organizationJsonLd = {
   name: site.name,
   url: env.siteUrl,
   slogan: site.tagline,
+  sameAs: site.social.map((s) => s.href),
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
