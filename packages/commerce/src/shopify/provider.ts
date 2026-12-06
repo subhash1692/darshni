@@ -1,4 +1,5 @@
 import { sampleHomepage } from "../fixtures/homepage.ts";
+import { buildLaunchHomepage, LAUNCH_COLLECTION } from "./launch-homepage.ts";
 import type { CommerceProvider } from "../provider.ts";
 import type { Collection, PageInfo, ProductConnection, ProductQuery } from "../types.ts";
 import { createShopifyCart } from "./cart.ts";
@@ -87,8 +88,13 @@ export function createShopifyProvider(
     cart: createShopifyCart(shopify),
 
     async getHomepage() {
-      // Until the homepage metaobject (Phase 3d), the layout stays sample content and says so.
-      return sampleHomepage;
+      // Real launch content from the store's newest products; sample layout only if there are none.
+      // (A homepage metaobject, editable in Shopify, can replace this later.)
+      // The layout calls this on every page, so a Shopify error must not take the site down.
+      const products = await provider
+        .getCollectionProducts(LAUNCH_COLLECTION, { limit: 3 })
+        .catch(() => []);
+      return buildLaunchHomepage(products) ?? sampleHomepage;
     },
 
     async getMenu(handle) {

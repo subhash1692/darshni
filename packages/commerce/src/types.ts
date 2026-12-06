@@ -101,6 +101,8 @@ export type HomepageSection =
       primaryCta: Link;
       secondaryCta: Link | null;
       image: Image;
+      /** Optional photos shown side by side on wider screens (three portrait images). */
+      gallery?: Image[];
     }
   | { type: "tiles"; id: string; heading: string; layout: "category" | "occasion"; tiles: Tile[] }
   | { type: "productRail"; id: string; heading: string; collectionHandle: string; viewAll: Link }
