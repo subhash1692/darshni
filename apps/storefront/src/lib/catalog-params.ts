@@ -117,6 +117,31 @@ export function hrefWithCursor(
   return href(pathname, params);
 }
 
+/** Quick price ranges shown above the From/To fields (INR, GST included). */
+export const PRICE_RANGES: { label: string; min?: number; max?: number }[] = [
+  { label: "Under ₹2,500", max: 2499 },
+  { label: "₹2,500 – ₹3,499", min: 2500, max: 3499 },
+  { label: "₹3,500 and above", min: 3500 },
+];
+
+/** Link that sets the price range (replacing any current one) and returns to the first page. */
+export function hrefWithPrice(
+  pathname: string,
+  sp: SearchParams,
+  range: { min?: number; max?: number },
+): string {
+  const params = toURLSearchParams(sp);
+  for (const key of ["min", "max", "after", "before"]) params.delete(key);
+  if (range.min !== undefined) params.set("min", String(range.min));
+  if (range.max !== undefined) params.set("max", String(range.max));
+  return href(pathname, params);
+}
+
+/** True when the URL's price range is exactly this range. */
+export function isPriceRange(sp: SearchParams, range: { min?: number; max?: number }): boolean {
+  return amount(sp.min) === range.min && amount(sp.max) === range.max;
+}
+
 /** Link that clears all filters, keeping only the search term. */
 export function hrefClearFilters(pathname: string, sp: SearchParams): string {
   const params = new URLSearchParams();

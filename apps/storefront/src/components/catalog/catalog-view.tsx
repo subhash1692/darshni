@@ -23,7 +23,11 @@ export function CatalogView({
   isSearch?: boolean;
 }) {
   const { filters, sort } = parseCatalogParams(sp);
-  const { products, totalCount } = connection;
+  const { products, pageInfo } = connection;
+  // Shopify doesn't count collection results; on a single page the count is simply what's shown.
+  const totalCount =
+    connection.totalCount ??
+    (pageInfo.hasNextPage || pageInfo.hasPreviousPage ? null : products.length);
 
   return (
     <FiltersLayout
@@ -35,7 +39,7 @@ export function CatalogView({
         <>
           <p className="text-xs text-ink-muted" aria-live="polite">
             {totalCount !== null
-              ? `${totalCount} ${totalCount === 1 ? "result" : "results"}`
+              ? `${totalCount} ${isSearch ? "result" : "product"}${totalCount === 1 ? "" : "s"}`
               : null}
           </p>
           <SortSelect formId={FORM_ID} value={sort} isSearch={isSearch} />

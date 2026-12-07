@@ -4,6 +4,8 @@ import {
   hrefClearFilters,
   hrefWithCursor,
   hrefWithout,
+  hrefWithPrice,
+  isPriceRange,
   isSelected,
   parseCatalogParams,
 } from "./catalog-params";
@@ -82,5 +84,23 @@ describe("URL helpers", () => {
   it("detects selected values", () => {
     expect(isSelected(sp, { attribute: { key: "fabric", value: "Silk" } })).toBe(true);
     expect(isSelected(sp, { attribute: { key: "fabric", value: "Cotton" } })).toBe(false);
+  });
+});
+
+describe("price ranges", () => {
+  it("sets a range, replacing the old one and dropping the page cursor", () => {
+    expect(
+      hrefWithPrice(
+        "/c",
+        { sort: "newest", min: "100", max: "900", after: "x" },
+        { min: 2500, max: 3499 },
+      ),
+    ).toBe("/c?sort=newest&min=2500&max=3499");
+    expect(hrefWithPrice("/c", { min: "2500" }, {})).toBe("/c");
+  });
+
+  it("matches only the exact range", () => {
+    expect(isPriceRange({ max: "2499" }, { max: 2499 })).toBe(true);
+    expect(isPriceRange({ min: "0", max: "2499" }, { max: 2499 })).toBe(false);
   });
 });
