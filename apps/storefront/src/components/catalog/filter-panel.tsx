@@ -57,7 +57,7 @@ function PriceFilter({
               name={key}
               inputMode="numeric"
               min={0}
-              step={100}
+              step={1}
               defaultValue={current(key)}
               placeholder={String((key === "min" ? bounds.min : bounds.max) ?? "")}
               className="mt-1 h-10 w-full border border-line bg-surface px-2 text-sm text-ink"
