@@ -2,10 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { isCancellable } from "@darshni/commerce/server";
 import { AccountNav } from "@/components/account/account-nav";
+import { CancelOrder } from "@/components/account/cancel-order";
 import { statusLabel } from "@/components/account/order-status";
 import { Price } from "@/components/product/price";
 import { handleAccountError, orderGid, requireAccount } from "@/lib/auth/account";
+import { CANCEL_REASONS, orderCanceller } from "@/lib/order-cancel";
 import { robots } from "@/lib/seo";
 
 export const metadata: Metadata = { title: "Order details", robots: robots(false) };
@@ -16,14 +19,30 @@ const dateFormat = new Intl.DateTimeFormat("en-IN", {
   year: "numeric",
 });
 
-export default async function OrderPage({ params }: PageProps<"/account/orders/[id]">) {
+const reasons = Object.entries(CANCEL_REASONS).map(([value, label]) => ({ value, label }));
+
+export default async function OrderPage({
+  params,
+  searchParams,
+}: PageProps<"/account/orders/[id]">) {
   const { id } = await params;
+  const cancelRequested = (await searchParams).cancelled === "1";
   if (!/^\d{1,20}$/.test(id)) notFound();
   const path = `/account/orders/${id}`;
   const api = await requireAccount(path);
   const order = await api.getOrder(orderGid(id)).catch((e: unknown) => handleAccountError(e, path));
   if (!order) notFound();
 
+  // Shopify cancels in a background job, so right after a cancel the order may still look open.
+  // The notice is shown only when it can be true: the order is cancelled or was still cancellable.
+  const cancelNotice = cancelRequested
+    ? order.cancelledAt
+      ? "Your order is cancelled. A confirmation email is on its way."
+      : isCancellable(order)
+        ? "We're cancelling your order. You'll get a confirmation email shortly."
+        : null
+    : null;
+  const showCancel = cancelNotice === null && orderCanceller() !== null && isCancellable(order);
   const tracking = order.fulfillments.flatMap((f) =>
     f.tracking.map((t) => ({ ...t, status: f.latestShipmentStatus ?? f.status })),
   );
@@ -41,6 +60,11 @@ export default async function OrderPage({ params }: PageProps<"/account/orders/[
           : `${statusLabel(order.financialStatus)} · ${statusLabel(order.fulfillmentStatus)}`}
       </p>
       <AccountNav current="orders" />
+      {cancelNotice ? (
+        <p role="status" className="mt-6 border border-line bg-surface-alt p-4 text-sm text-ink">
+          {cancelNotice} If you paid online, the refund goes back to your original payment method.
+        </p>
+      ) : null}
 
       <div className="mt-10 grid gap-12 md:grid-cols-[1fr_18rem]">
         <section aria-labelledby="items">
@@ -148,6 +172,7 @@ export default async function OrderPage({ params }: PageProps<"/account/orders/[
               </p>
             )}
           </section>
+          {showCancel ? <CancelOrder orderId={id} reasons={reasons} /> : null}
           <a
             href={order.statusPageUrl}
             className="inline-block text-xs underline underline-offset-4"

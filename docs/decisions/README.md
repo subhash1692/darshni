@@ -16,5 +16,6 @@
 | [0012](0012-webhooks-and-resilience.md)       | Webhook revalidation and graceful degradation   | Accepted |
 | [0013](0013-security-hardening.md)            | CSP split and rich-text sanitisation            | Accepted |
 | [0014](0014-analytics-and-consent.md)         | Analytics, pixels and cookie consent            | Accepted |
+| [0015](0015-customer-order-cancellation.md)   | Customer self-cancellation of unshipped orders  | Accepted |
 
 Format: Context → Decision → Consequences. New ADRs are numbered sequentially and never rewritten; superseded ones are marked as such.
