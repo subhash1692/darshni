@@ -10,6 +10,7 @@ describe("parseEnv", () => {
       whatsappNumber: null,
       shopify: null,
       accounts: null,
+      orderCancel: null,
       shopifyWebhookSecret: null,
       analytics: { ga4Id: null, metaPixelId: null },
     });
@@ -83,5 +84,25 @@ describe("parseEnv", () => {
     ).toEqual({ ga4Id: "G-6GT4RZE8MJ", metaPixelId: "1234567890123" });
     expect(() => parseEnv({ GA4_MEASUREMENT_ID: "UA-1234-1" })).toThrow(/GA4_MEASUREMENT_ID/);
     expect(() => parseEnv({ META_PIXEL_ID: "abc" })).toThrow(/META_PIXEL_ID/);
+  });
+
+  it("enables order cancellation only with both keys and a real store", () => {
+    expect(() => parseEnv({ SHOPIFY_ORDERS_CLIENT_ID: "orders-client-1" })).toThrow(
+      /SHOPIFY_ORDERS_CLIENT_SECRET/,
+    );
+    expect(() =>
+      parseEnv({
+        SHOPIFY_ORDERS_CLIENT_ID: "orders-client-1",
+        SHOPIFY_ORDERS_CLIENT_SECRET: "orders-secret-1",
+        SHOPIFY_STORE_DOMAIN: "mock.shop",
+      }),
+    ).toThrow(/real store/);
+    expect(
+      parseEnv({
+        SHOPIFY_ORDERS_CLIENT_ID: "orders-client-1",
+        SHOPIFY_ORDERS_CLIENT_SECRET: "orders-secret-1",
+        SHOPIFY_STORE_DOMAIN: "darshni.myshopify.com",
+      }).orderCancel,
+    ).toEqual({ clientId: "orders-client-1", clientSecret: "orders-secret-1" });
   });
 });

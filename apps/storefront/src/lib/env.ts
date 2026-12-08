@@ -44,6 +44,9 @@ const schema = z
       .string()
       .regex(/^\d{10,20}$/, "must be the numeric pixel id")
       .optional(),
+    /** Admin app limited to orders scopes, for customer self-cancellation (ADR-0015). */
+    SHOPIFY_ORDERS_CLIENT_ID: z.string().min(10).optional(),
+    SHOPIFY_ORDERS_CLIENT_SECRET: z.string().min(10).optional(),
     /** Signs Shopify webhooks (shown in Settings → Notifications → Webhooks). */
     SHOPIFY_WEBHOOK_SECRET: z.string().min(16).optional(),
   })
@@ -64,6 +67,22 @@ const schema = z
             message: "is required for customer accounts",
           });
       }
+    }
+    if (env.SHOPIFY_ORDERS_CLIENT_ID || env.SHOPIFY_ORDERS_CLIENT_SECRET) {
+      for (const key of ["SHOPIFY_ORDERS_CLIENT_ID", "SHOPIFY_ORDERS_CLIENT_SECRET"] as const) {
+        if (!env[key])
+          ctx.addIssue({
+            code: "custom",
+            path: [key],
+            message: "is required for order cancellation",
+          });
+      }
+      if (!env.SHOPIFY_STORE_DOMAIN || env.SHOPIFY_STORE_DOMAIN === "mock.shop")
+        ctx.addIssue({
+          code: "custom",
+          path: ["SHOPIFY_STORE_DOMAIN"],
+          message: "must be a real store for order cancellation",
+        });
     }
     if (env.COMMERCE_PROVIDER === "shopify") {
       if (!env.SHOPIFY_STORE_DOMAIN) {
@@ -101,6 +120,8 @@ export interface AppEnv {
   shopify: { storeDomain: string; apiVersion: string; privateToken: string | undefined } | null;
   /** Customer accounts (ADR-0011); null when not configured. */
   accounts: { clientId: string; clientSecret: string; sessionSecret: string } | null;
+  /** Customer self-cancellation (ADR-0015); null when not configured. */
+  orderCancel: { clientId: string; clientSecret: string } | null;
   shopifyWebhookSecret: string | null;
   /** Public tracker ids; loaded in the browser only after cookie consent. */
   analytics: { ga4Id: string | null; metaPixelId: string | null };
@@ -136,6 +157,10 @@ export function parseEnv(raw: Record<string, string | undefined>): AppEnv {
             sessionSecret: env.SESSION_SECRET,
           }
         : null,
+    orderCancel:
+      env.SHOPIFY_ORDERS_CLIENT_ID && env.SHOPIFY_ORDERS_CLIENT_SECRET
+        ? { clientId: env.SHOPIFY_ORDERS_CLIENT_ID, clientSecret: env.SHOPIFY_ORDERS_CLIENT_SECRET }
+        : null,
     shopifyWebhookSecret: env.SHOPIFY_WEBHOOK_SECRET ?? null,
     analytics: { ga4Id: env.GA4_MEASUREMENT_ID ?? null, metaPixelId: env.META_PIXEL_ID ?? null },
   };
@@ -154,6 +179,8 @@ export const env: AppEnv = parseEnv({
   SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_SECRET:
     process.env.SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_SECRET || undefined,
   SESSION_SECRET: process.env.SESSION_SECRET || undefined,
+  SHOPIFY_ORDERS_CLIENT_ID: process.env.SHOPIFY_ORDERS_CLIENT_ID || undefined,
+  SHOPIFY_ORDERS_CLIENT_SECRET: process.env.SHOPIFY_ORDERS_CLIENT_SECRET || undefined,
   SHOPIFY_WEBHOOK_SECRET: process.env.SHOPIFY_WEBHOOK_SECRET || undefined,
   GA4_MEASUREMENT_ID: process.env.GA4_MEASUREMENT_ID || undefined,
   META_PIXEL_ID: process.env.META_PIXEL_ID || undefined,
